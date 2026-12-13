@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0f2a33;
+  --petrol: #0e4f63;
+  --glass: #f4f7f8;
+  --glass-border: #cfe3e9;
+  --text: #3b4a50;
+  --muted: #5f6f76;
+  --action: #0f7b4f;
+  --action-hover: #0b6340;
+  --accent-light: #8fd19e;
+  --white: #ffffff;
+  /* Apoyos (mismos valores de antes, ahora como tokens) */
+  --nav-text: #2f3f45; /* enlaces del menú en reposo */
+  --petrol-deep: #0b3d4d; /* degradé del hero, entre petrol e ink */
+  --error-on-dark: #ffd2cc; /* texto de error sobre fondo oscuro */
+  --error-border-on-dark: #ffb4ab; /* borde de campo inválido sobre fondo oscuro */
+  --placeholder-bg: #e3eef1; /* fondo de los placeholders de foto */
+  --placeholder-text: #2e5a68; /* texto e icono de los placeholders de foto */
+
+  /* Radios: único punto de definición. Imágenes y bloques con foto: 0 (rectas). */
+  --radius-sm: 2px;
+  --radius: 4px;
+
+  /* Movimiento: único punto de definición.
+     micro = hover, foco y cambios de estado; enter = entradas (secciones, menú, lightbox, errores). */
+  --duration-micro: 150ms;
+  --ease-micro: cubic-bezier(0.2, 0, 0, 1);
+  --duration-enter: 280ms;
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Sombras de la barra superior y de la barra fija móvil (petrol al 35%) */
+  --shadow-header: 0 6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
+  --shadow-sticky: 0 -6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
+
+  --shadow-soft: 0 1px 2px rgba(14, 79, 99, 0.08), 0 8px 24px -12px rgba(14, 79, 99, 0.25);
+
+  --container-narrow: 960px;
+  --container-std: 1200px;
+  --container-wide: 1440px;
+  --gutter: 16px;
+  --space-section: clamp(3.5rem, 6vw, 6rem);
+  --space-block: 1.25rem;
+  --header-h: 72px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-petrol: var(--petrol);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-body: var(--text);
+  --color-muted: var(--muted);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-accent-light: var(--accent-light);
+  --color-nav-text: var(--nav-text);
+  --color-petrol-deep: var(--petrol-deep);
+  --color-error-on-dark: var(--error-on-dark);
+  --color-error-border-on-dark: var(--error-border-on-dark);
+  --font-display: var(--font-barlow), system-ui, sans-serif;
+  --font-sans: var(--font-source), system-ui, sans-serif;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-header: var(--shadow-header);
+  --shadow-sticky: var(--shadow-sticky);
+  --color-placeholder-bg: var(--placeholder-bg);
+  --color-placeholder-text: var(--placeholder-text);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-source), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Espacio para la barra fija inferior en móvil */
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-barlow), system-ui, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+}
+
+::selection {
+  background: var(--glass-border);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--petrol);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.on-dark :focus-visible,
+.focus-light:focus-visible {
+  outline-color: var(--white);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Tailwind 4 deja los botones con cursor por defecto: todo lo clicable muestra mano. */
+@layer base {
+  button,
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Foco para elementos recortados por overflow-hidden (ej. miniaturas): anillo hacia adentro. */
+.focus-inset:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 3px var(--petrol);
+}
+
+.container-narrow,
+.container-std,
+.container-wide {
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  width: 100%;
+}
+
+.container-narrow {
+  max-width: calc(var(--container-narrow) + 2 * var(--gutter));
+}
+
+.container-std {
+  max-width: calc(var(--container-std) + 2 * var(--gutter));
+}
+
+.container-wide {
+  max-width: var(--container-wide);
+}
+
+.section-y {
+  padding-block: var(--space-section);
+}
+
+@layer components {
+  /* Patrón único de microinteracción (hover/foco/estado). */
+  .transition-micro {
+    transition-property: color, background-color, border-color, text-decoration-color, opacity,
+      box-shadow, translate, scale;
+    transition-duration: var(--duration-micro);
+    transition-timing-function: var(--ease-micro);
+  }
+
+  .interactive {
+    cursor: pointer;
+    transition-property: color, background-color, border-color, text-decoration-color, opacity,
+      box-shadow, translate, scale;
+    transition-duration: var(--duration-micro);
+    transition-timing-function: var(--ease-micro);
+  }
+
+  /* Enlace de texto: subrayado que aparece suavemente al hover. */
+  .link {
+    cursor: pointer;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition-property: color, text-decoration-color, opacity;
+    transition-duration: var(--duration-micro);
+    transition-timing-function: var(--ease-micro);
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .label-caps {
+    font-family: var(--font-barlow), system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}
+
+/* Reflejos diagonales muy tenues (acento "vidrio") */
+.glass-reflection {
+  background-image:
+    linear-gradient(115deg, transparent 0 38%, rgba(255, 255, 255, 0.07) 38% 46%, transparent 46% 100%),
+    linear-gradient(115deg, transparent 0 58%, rgba(255, 255, 255, 0.05) 58% 62%, transparent 62% 100%);
+}
+
+.glass-pattern {
+  background-image:
+    linear-gradient(115deg, transparent 0 40%, rgba(255, 255, 255, 0.55) 40% 48%, transparent 48% 100%),
+    linear-gradient(115deg, transparent 0 62%, rgba(255, 255, 255, 0.4) 62% 65%, transparent 65% 100%);
+}
+
+/* Aparición breve de secciones */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-enter) var(--ease-enter),
+    transform var(--duration-enter) var(--ease-enter);
+}
+
+/* Mensajes de error del formulario: entrada con fade. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.error-msg {
+  animation: fade-in var(--duration-enter) var(--ease-enter) both;
+}
+
+/* Lightbox (<dialog>): fade de entrada y salida, solo opacidad. */
+.lightbox {
+  opacity: 0;
+  transition-property: opacity, overlay, display;
+  transition-duration: var(--duration-enter);
+  transition-timing-function: var(--ease-enter);
+  transition-behavior: allow-discrete;
+}
+
+.lightbox[open] {
+  opacity: 1;
+}
+
+.lightbox::backdrop {
+  background-color: rgb(15 42 51 / 0);
+  cursor: pointer;
+  transition-property: background-color, overlay, display;
+  transition-duration: var(--duration-enter);
+  transition-timing-function: var(--ease-enter);
+  transition-behavior: allow-discrete;
+}
+
+.lightbox[open]::backdrop {
+  background-color: rgb(15 42 51 / 0.8);
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+
+  .lightbox[open]::backdrop {
+    background-color: rgb(15 42 51 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Sin movimiento: ningún cambio de transform/translate/scale/rotate.
+     Se conservan los cambios de color y opacidad. */
+  *,
+  *::before,
+  *::after {
+    transform: none !important;
+  }
+
+  /* Reglas separadas a propósito: el minificador fusiona declaraciones de una misma regla
+     en `transform`, y Tailwind 4 usa las propiedades individuales translate/scale/rotate. */
+  :root *,
+  :root ::before,
+  :root ::after {
+    translate: none !important;
+  }
+
+  :root:root *,
+  :root:root ::before,
+  :root:root ::after {
+    scale: none !important;
+  }
+
+  :root:root:root *,
+  :root:root:root ::before,
+  :root:root:root ::after {
+    rotate: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+  }
+}

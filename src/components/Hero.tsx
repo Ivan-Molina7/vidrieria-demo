@@ -1,0 +1,56 @@
+import Image from "next/image";
+import { copy, site } from "@/data/site";
+import { resolveImage } from "@/lib/unsplash";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { Button } from "./ui/Button";
+import { WhatsAppIcon } from "./ui/WhatsAppIcon";
+
+export function Hero() {
+  // PROVISORIO: si no hay foto real en /public/images/hero.jpg, se usa la de Unsplash.
+  const { src, provisional } = resolveImage(site.media.hero, site.media.heroProvisional, 1920);
+
+  return (
+    <section
+      id="inicio"
+      aria-labelledby="hero-title"
+      className="on-dark relative isolate flex min-h-[480px] items-center overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(420px,38vw,560px)] sm:min-h-0"
+    >
+      {src ? (
+        /* PROVISORIO: foto de Desmond Charles Mushi en Unsplash (id 36sT8qsdm7U).
+           Crédito completo en src/data/site.ts y public/images/README.md. */
+        <Image
+          src={src}
+          alt={provisional ? provisional.alt : `${site.name}, Montevideo`}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+      ) : (
+        <div aria-hidden="true" className="glass-reflection absolute inset-0 -z-20" />
+      )}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-ink/70 sm:bg-transparent sm:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--ink)_75%,transparent),color-mix(in_srgb,var(--ink)_20%,transparent))]"
+      />
+
+      <div className="container-std pb-6 pt-14 sm:pt-12">
+        <div className="max-w-[34rem]">
+          <h1 id="hero-title" className="text-white">
+            {copy.h1}
+          </h1>
+          <p className="mt-4 max-w-[28rem] text-lg font-semibold leading-snug text-white">
+            {copy.subtitle}
+          </p>
+          <Button
+            href={whatsappUrl()}
+            icon={<WhatsAppIcon />}
+            className="focus-light mt-7 w-full sm:w-auto"
+          >
+            {copy.heroCta}
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

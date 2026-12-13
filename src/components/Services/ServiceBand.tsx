@@ -1,0 +1,30 @@
+import type { ReactNode } from "react";
+import { SectionTitle } from "../ui/SectionTitle";
+
+interface Props {
+  titleId: string;
+  title: string;
+  text: string;
+  icon: ReactNode;
+  /** Sobre una foto con overlay oscuro: textos e icono en blanco. */
+  light?: boolean;
+}
+
+/** Cabecera de franja: icono de línea de 48px + H3 + párrafo corto. */
+export function ServiceBand({ titleId, title, text, icon, light = false }: Props) {
+  return (
+    <div className="container-narrow">
+      <div className="flex items-start gap-5">
+        <span aria-hidden="true" className={`mt-1 shrink-0 ${light ? "text-white" : "text-petrol"}`}>
+          {icon}
+        </span>
+        <div>
+          <SectionTitle id={titleId} as="h3" light={light}>
+            {title}
+          </SectionTitle>
+          <p className={`mt-2 max-w-[60ch] text-base ${light ? "text-white" : ""}`}>{text}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
