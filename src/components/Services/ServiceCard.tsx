@@ -18,7 +18,10 @@ export function ServiceCard({ service }: { service: Service }) {
         />
         <span aria-hidden="true" className="shine" />
       </div>
-      <p className="label-caps px-3 py-4 text-center text-ink">{service.label}</p>
+      <div className="px-3 py-4 text-center">
+        <h3 className="label-caps !text-[0.8125rem] !leading-snug text-ink">{service.label}</h3>
+        <p className="mt-2 text-base">{service.description}</p>
+      </div>
     </li>
   );
 }

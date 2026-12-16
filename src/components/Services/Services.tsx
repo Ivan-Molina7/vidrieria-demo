@@ -8,8 +8,8 @@ export function Services() {
     <section id="servicios" aria-labelledby="servicios-title" className="section-y">
         <ServiceBand
           titleId="servicios-title"
-          title={copy.bandGlass.title}
-          text={copy.bandGlass.text}
+          title={copy.servicesHeader.title}
+          text={copy.servicesHeader.text}
           icon={<AppWindow size={48} strokeWidth={1.75} />}
         />
         <div className="container-std mt-8">

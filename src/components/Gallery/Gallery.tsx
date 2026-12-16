@@ -1,9 +1,7 @@
-import { DoorOpen } from "lucide-react";
 import { copy, site } from "@/data/site";
 import { resolveImage } from "@/lib/unsplash";
 import { Media } from "../ui/Media";
 import { ParallaxLayer } from "../ui/ParallaxLayer";
-import { SectionTitle } from "../ui/SectionTitle";
 import { ServiceBand } from "../Services/ServiceBand";
 import { GalleryGrid, type GalleryItem } from "./GalleryGrid";
 
@@ -49,20 +47,14 @@ export function Gallery() {
             <div className="sweep-band" />
           </div>
           <ServiceBand
-            titleId="banda-aluminio-title"
-            title={copy.bandAluminium.title}
-            text={copy.bandAluminium.text}
-            icon={<DoorOpen size={48} strokeWidth={1.75} />}
+            titleId="galeria-title"
+            title={copy.galleryHeader.title}
+            text={copy.galleryHeader.text}
             light
           />
         </div>
         <div className="container-std mt-10">
-          <div data-a className="text-center [&>span]:mx-auto">
-            <SectionTitle id="galeria-title" bar>
-              {copy.galleryTitle}
-            </SectionTitle>
-          </div>
-          <div className="mt-6">
+          <div>
             <GalleryGrid items={items} />
           </div>
         </div>

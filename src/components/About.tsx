@@ -1,13 +1,12 @@
-import { Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { copy, site } from "@/data/site";
-import { whatsappUrl } from "@/lib/whatsapp";
 import { Media } from "./ui/Media";
 import { SectionTitle } from "./ui/SectionTitle";
-import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 
 /**
  * Sección dividida: banda de borde a borde (vidrio pálido) con el contenido dentro
- * del contenedor de 1200px. Foto grande a la izquierda, texto y contacto a la derecha.
+ * del contenedor de 1200px. Foto grande a la izquierda, texto a la derecha. Solo cuenta quién
+ * está detrás; teléfono, WhatsApp y dirección viven únicamente en Contacto.
  * Sin tarjeta flotante ni sombra.
  */
 export function About() {
@@ -49,38 +48,15 @@ export function About() {
               {copy.about}
             </p>
 
-            <dl data-a className="mt-8 grid gap-x-8 gap-y-5 border-t border-glass-border pt-6 sm:grid-cols-2">
-              <div>
-                <dt className="label-caps flex items-center gap-2 text-petrol">
-                  <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
-                  Teléfono
-                </dt>
-                <dd className="mt-1">
-                  <a
-                    href={site.phone.href}
-                    className="link inline-flex min-h-11 items-center font-display text-3xl font-bold text-ink"
-                  >
-                    {site.phone.display}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="label-caps flex items-center gap-2 text-petrol">
-                  <WhatsAppIcon size={18} />
-                  WhatsApp
-                </dt>
-                <dd className="mt-1">
-                  <a
-                    href={whatsappUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link inline-flex min-h-11 items-center font-display text-3xl font-bold text-ink"
-                  >
-                    {site.whatsapp.display}
-                  </a>
-                </dd>
-              </div>
-            </dl>
+            <p data-a className="mt-6">
+              <a
+                href="#contacto"
+                className="link inline-flex min-h-11 items-center gap-2 font-display text-lg font-semibold text-petrol"
+              >
+                {copy.aboutLink}
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </p>
           </div>
         </div>
       </div>

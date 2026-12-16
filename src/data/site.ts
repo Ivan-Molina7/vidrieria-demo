@@ -110,6 +110,8 @@ export interface Service {
   id: ServiceId;
   /** Etiqueta de la tarjeta (se muestra en mayúsculas por CSS). */
   label: string;
+  /** Una línea distinta por servicio. */
+  description: string;
   /** Imagen opcional en /public. Si el archivo no existe, se usa un placeholder. */
   image: string;
   /** PROVISORIO: foto de Unsplash mientras no exista la del cliente. */
@@ -177,17 +179,19 @@ export const site: SiteData = {
   phone: { display: "2511 6340", href: "tel:+59825116340", e164: "+59825116340" },
   whatsapp: { display: "094 292 762", number: "59894292762" },
   services: [
-    { id: "vidrios", label: "Vidrios y espejos", image: "/images/servicios/vidrios.jpg", provisional: provisional("vidrios") },
+    { id: "vidrios", label: "Vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisional("vidrios") },
     {
       id: "aluminio",
       label: "Ventanas y puertas de aluminio",
+      description: "Trabajamos con aluminio y vidrio, según su medida.",
       image: "/images/servicios/aluminio.jpg",
       provisional: provisional("aluminio"),
     },
-    { id: "mamparas", label: "Mamparas", image: "/images/servicios/mamparas.jpg", provisional: provisional("mamparas") },
+    { id: "mamparas", label: "Mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisional("mamparas") },
     {
       id: "cortinas",
       label: "Cortinas plegables en PVC",
+      description: "Colocamos cortinas plegables en PVC, a su medida.",
       image: "/images/servicios/cortinas.jpg",
       provisional: provisional("cortinas"),
     },
@@ -242,18 +246,18 @@ export const navLinks = [
 /** Contenido textual (en español de Uruguay, trato de usted). */
 export const copy = {
   h1: "Venta y colocación de vidrios y espejos",
-  subtitle: "Aluminio, mamparas, puertas y cortinas plegables en PVC.",
+  subtitle: `Trabajo a medida y atención directa de ${site.owner}.`,
   heroCta: "Pedir presupuesto por WhatsApp",
   headerCta: "WhatsApp",
-  about: `Somos ${site.name}, ubicada en ${site.address}, en el barrio ${site.neighborhood}, ${site.city}. Nos dedicamos a la venta y colocación de vidrios y espejos, y trabajamos con aluminio: ventanas, mamparas y puertas. También colocamos cortinas plegables en PVC. Consulte directamente con ${site.owner} y coordine su presupuesto.`,
-  galleryTitle: "Nuestros trabajos",
-  bandGlass: {
-    title: "Venta y colocación de vidrios y espejos",
-    text: "Vidrios y espejos a medida, y cortinas plegables en PVC. Consúltenos por medidas y presupuesto.",
+  about: `Somos ${site.name}, un negocio de barrio en ${site.neighborhood}, ${site.city}. Cada trabajo se hace a medida: usted consulta directamente con ${site.owner} y coordina su presupuesto.`,
+  aboutLink: "Cómo contactarnos",
+  servicesHeader: {
+    title: "Nuestros servicios",
+    text: "Elija lo que necesita y pida su presupuesto.",
   },
-  bandAluminium: {
-    title: "Ventanas, mamparas y puertas de aluminio",
-    text: "Trabajamos con aluminio y vidrio. Mire algunos de nuestros trabajos.",
+  galleryHeader: {
+    title: "Nuestros trabajos",
+    text: "Mire algunos de los trabajos realizados.",
   },
   metaTitle: "Vidriería Walter Barreto | Vidrios, espejos y aluminio",
   metaDescription:
