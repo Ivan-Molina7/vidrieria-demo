@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MOTION } from "@/lib/motion";
 import { X } from "lucide-react";
 import { ImagePlaceholder } from "../ui/ImagePlaceholder";
 
@@ -15,6 +16,7 @@ export interface GalleryItem {
 
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState<GalleryItem | null>(null);
 
   const open = (item: GalleryItem) => {
@@ -22,13 +24,58 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     dialogRef.current?.showModal();
   };
 
+  // Foco rotativo: una sola foto a la vez hace un zoom lento (solo `scale`, ver globals.css) y
+  // cada 4,5 s pasa a otra. Solo corre con la galería visible y sin prefers-reduced-motion.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || window.matchMedia(MOTION.reducedQuery).matches) return;
+    const cards = Array.from(list.querySelectorAll<HTMLElement>("[data-photo]"));
+    if (cards.length < 2) return;
+
+    // Recorrido salteado (paso 5, coprimo con 12) para que no se lea como un barrido en orden.
+    const step = 5;
+    let index = -1;
+    let timer: number | undefined;
+
+    const focusNext = () => {
+      if (document.hidden) return;
+      cards[index]?.removeAttribute("data-focus");
+      index = (index + step) % cards.length;
+      cards[index].setAttribute("data-focus", "true");
+    };
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+      cards.forEach((c) => c.removeAttribute("data-focus"));
+      index = -1;
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && timer === undefined) {
+          focusNext();
+          timer = window.setInterval(focusNext, 4500);
+        } else if (!entry.isIntersecting) {
+          stop();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(list);
+    return () => {
+      io.disconnect();
+      stop();
+    };
+  }, []);
+
   return (
     <>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+      <ul ref={listRef} className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
         {items.map((item, i) => (
           <li
             key={i}
             data-a="mask"
+            data-photo={item.src ? "" : undefined}
             className="lift relative aspect-[5/3] overflow-hidden bg-glass shadow-soft"
           >
             {item.src ? (

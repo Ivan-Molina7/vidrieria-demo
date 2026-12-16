@@ -342,6 +342,8 @@ a {
   .lift:hover .zoom-img,
   .group:hover .zoom-img {
     scale: 1.04;
+    transition-duration: var(--duration-short);
+    transition-timing-function: var(--ease-motion);
   }
 
   .lift:hover .shine,
@@ -352,6 +354,13 @@ a {
 
 .zoom-img {
   transition: scale var(--duration-short) var(--ease-motion);
+}
+
+/* Galería: foto en foco. Zoom lento de 1 a 1,06 en 7 s, solo transform (scale). Lo activa GalleryGrid. */
+[data-focus] .zoom-img {
+  scale: 1.06;
+  transition-duration: 7s;
+  transition-timing-function: linear;
 }
 
 .shine {
