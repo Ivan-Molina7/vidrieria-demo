@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Phone } from "lucide-react";
 import { copy, site } from "@/data/site";
 import { resolveImage } from "@/lib/unsplash";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -7,16 +8,16 @@ import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 
 export function Hero() {
   // PROVISORIO: si no hay foto real en /public/images/hero.jpg, se usa la de Unsplash.
-  const { src, provisional } = resolveImage(site.media.hero, site.media.heroProvisional, 1920);
+  const { src, provisional } = resolveImage(site.media.hero, site.media.heroProvisional, 2400);
 
   return (
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="on-dark relative isolate flex min-h-[480px] items-center overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(420px,38vw,560px)] sm:min-h-0"
+      className="on-dark relative isolate flex min-h-[540px] items-end overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(500px,46vw,660px)] sm:min-h-0 sm:items-center"
     >
       {src ? (
-        /* PROVISORIO: foto de Jimmy Nilsson Masth en Unsplash (id UovTD1dG-lA).
+        /* PROVISORIO: foto de Zack Yeo en Unsplash (id yTnxF9i7144).
            Crédito completo en src/data/site.ts y public/images/README.md. */
         <Image
           src={src}
@@ -24,7 +25,7 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="-z-20 object-cover"
+          className="-z-20 object-cover object-[40%_50%] sm:!left-0 sm:!w-[155%] sm:!max-w-none"
         />
       ) : (
         <div aria-hidden="true" className="glass-reflection absolute inset-0 -z-20" />
@@ -32,29 +33,40 @@ export function Hero() {
       {/* Panel de vidrio esmerilado: blur estático; MotionProvider solo anima su opacidad
           (borroso → nítido con el scroll). Solo escritorio y con movimiento permitido. */}
       <div data-hero-glass aria-hidden="true" className="hero-glass absolute inset-0 -z-[15]" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-ink/75 sm:bg-transparent sm:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--ink)_82%,transparent)_0%,color-mix(in_srgb,var(--ink)_74%,transparent)_45%,color-mix(in_srgb,var(--ink)_25%,transparent)_100%)]"
-      />
+      {/* Degradado solo del lado del texto (abajo en móvil); el resto de la foto queda con su color. */}
+      <div aria-hidden="true" className="scrim-hero absolute inset-y-0 left-0 -z-10 w-full sm:w-[min(100%,64rem)]" />
       <div data-sweep aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[5] overflow-hidden">
         <div className="sweep-band" />
       </div>
 
-      <div data-hero-text className="container-std pb-6 pt-14 sm:pt-12">
-        <div className="max-w-[34rem]">
-          <h1 id="hero-title" className="text-white">
+      <div data-hero-text className="container-std pb-10 pt-14 sm:py-12">
+        <div className="max-w-[40rem]">
+          <h1
+            id="hero-title"
+            className="text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.04] tracking-[-0.01em] text-white"
+          >
             {copy.h1}
           </h1>
-          <p className="mt-4 max-w-[28rem] text-lg font-semibold leading-snug text-white">
+          <p className="mt-5 max-w-[32rem] text-lg font-medium leading-snug text-white sm:text-xl">
             {copy.subtitle}
           </p>
-          <Button
-            href={whatsappUrl()}
-            icon={<WhatsAppIcon />}
-            className="focus-light mt-7 w-full sm:w-auto"
-          >
-            {copy.heroCta}
-          </Button>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button
+              href={whatsappUrl()}
+              icon={<WhatsAppIcon />}
+              className="focus-light w-full sm:w-auto"
+            >
+              {copy.heroCta}
+            </Button>
+            <Button
+              href={site.phone.href}
+              variant="secondary"
+              icon={<Phone size={20} strokeWidth={1.75} />}
+              className="focus-light w-full sm:w-auto"
+            >
+              {copy.heroCallCta}
+            </Button>
+          </div>
         </div>
       </div>
     </section>

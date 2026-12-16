@@ -3,15 +3,15 @@
   "note": "PROVISORIO: reemplazar por fotos reales del cliente antes de publicar.",
   "photos": {
     "hero": {
-      "id": "UovTD1dG-lA",
-      "description": "a man with a driller and a hat on",
-      "rawUrl": "https://images.unsplash.com/photo-1646640381839-02748ae8ddf0?ixid=M3wxMTYxMzUxfDB8MXxhbGx8fHx8fHx8fHwxNzk3NDA2NTc0fA&ixlib=rb-4.1.0",
-      "width": 6000,
-      "height": 4000,
-      "authorName": "Jimmy Nilsson Masth",
-      "authorUrl": "https://unsplash.com/@jimmynilssonmasth?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
-      "photoUrl": "https://unsplash.com/photos/a-man-with-a-driller-and-a-hat-on-UovTD1dG-lA?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
-      "downloadLocation": "https://api.unsplash.com/photos/UovTD1dG-lA/download?ixid=M3wxMTYxMzUxfDB8MXxhbGx8fHx8fHx8fHwxNzk3NDA2NTc0fA",
+      "id": "yTnxF9i7144",
+      "description": "a man standing on a ladder",
+      "rawUrl": "https://images.unsplash.com/photo-1668397660403-ffb3571b5ee0?ixid=M3wxMTYxMzUxfDB8MXxhbGx8fHx8fHx8fHwxNzk3NDA2NTc3fA&ixlib=rb-4.1.0",
+      "width": 7952,
+      "height": 5304,
+      "authorName": "Zack Yeo",
+      "authorUrl": "https://unsplash.com/@zackyeo?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-man-standing-on-a-ladder-yTnxF9i7144?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
+      "downloadLocation": "https://api.unsplash.com/photos/yTnxF9i7144/download?ixid=M3wxMTYxMzUxfDB8MXxhbGx8fHx8fHx8fHwxNzk3NDA2NTc3fA",
       "downloadTracked": false
     },
     "about": {
@@ -113,15 +113,15 @@
   },
   "gallery": [
     {
-      "id": "yTnxF9i7144",
-      "description": "a man standing on a ladder",
-      "rawUrl": "https://images.unsplash.com/photo-1668397660403-ffb3571b5ee0?ixid=M3wxMTYxMzUxfDB8MXxhbGx8fHx8fHx8fHwxNzk3NDA2NTc3fA&ixlib=rb-4.1.0",
-      "width": 7952,
-      "height": 5304,
-      "authorName": "Zack Yeo",
-      "authorUrl": "https://unsplash.com/@zackyeo?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
-      "photoUrl": "https://unsplash.com/photos/a-man-standing-on-a-ladder-yTnxF9i7144?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
-      "downloadLocation": "https://api.unsplash.com/photos/yTnxF9i7144/download?ixid=M3wxMTYxMzUxfDB8MXxhbGx8fHx8fHx8fHwxNzk3NDA2NTc3fA",
+      "id": "JNEIllCSGwU",
+      "description": "An elderly man looks out a rustic window thoughtfully",
+      "rawUrl": "https://images.unsplash.com/photo-1757311475275-4385229a924a?ixid=M3wxMTYxMzUxfDB8MXxzZWFyY2h8NHx8bWFuJTIwbWVhc3VyaW5nJTIwd2luZG93JTIwZnJhbWV8ZW58MXwwfHx8MTc5NzQwNjQ0NHww&ixlib=rb-4.1.0",
+      "width": 4877,
+      "height": 3534,
+      "authorName": "Sushanta Rokka",
+      "authorUrl": "https://unsplash.com/?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/JNEIllCSGwU?utm_source=vidrieria_punta_de_rieles&utm_medium=referral",
+      "downloadLocation": "https://api.unsplash.com/photos/JNEIllCSGwU/download?ixid=M3wxMTYxMzUxfDB8MXxzZWFyY2h8NHx8bWFuJTIwbWVhc3VyaW5nJTIwd2luZG93JTIwZnJhbWV8ZW58MXwwfHx8MTc5NzQwNjQ0NHww",
       "downloadTracked": false
     },
     {

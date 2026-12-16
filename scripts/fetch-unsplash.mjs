@@ -42,7 +42,7 @@ const SLOTS = {
 /** IDs elegidos a mano tras revisar los resultados (tienen prioridad sobre la búsqueda). */
 const FIXED = {
   // Tercera ronda: tono cálido y humano (personas trabajando, entorno de trabajo real).
-  hero: "UovTD1dG-lA",
+  hero: "yTnxF9i7144",
   about: "YbPzTyHycS4",
   vidrios: "eit0yNwi_AE",
   aluminio: "1j0NFW5fZUI",
@@ -58,7 +58,7 @@ const FIXED = {
  * resultados terminados de rondas anteriores. Ver src/data/site.ts para los créditos.
  */
 const GALLERY_FIXED = [
-  "yTnxF9i7144", // trabajo: vidriero en escalera frente a una ventana en arco
+  "JNEIllCSGwU", // trabajo: hombre mayor mirando por una ventana rústica
   "m2QXm3V7mds", // resultado: puerta de aluminio hacia un balcón
   "WsE66WTJCwE", // trabajo: persona con un marco de ventana antiguo
   "a5t48en12Ek", // resultado: ducha con mampara

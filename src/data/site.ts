@@ -36,7 +36,7 @@ export interface UnsplashPhoto {
  * exacta (el mapa se busca por dirección "Aries 3358, Montevideo, Uruguay").
  *
  * Créditos (espacio, id de Unsplash, fotógrafo):
- * hero        UovTD1dG-lA  Jimmy Nilsson Masth
+ * hero        yTnxF9i7144  Zack Yeo
  * about       YbPzTyHycS4  Bob van Aubel
  * vidrios     eit0yNwi_AE  Jakub Żerdzicki
  * aluminio    1j0NFW5fZUI  Annie Spratt
@@ -45,7 +45,7 @@ export interface UnsplashPhoto {
  * banda       nrAFl2kORSs  Dominique Stueben
  * contacto    DWz1CeK4za0  Surinder Singh
  * formulario  5OSubEpW9Cg  Marija Zaric
- * galeria-01  yTnxF9i7144  Zack Yeo               (trabajo)
+ * galeria-01  JNEIllCSGwU  Sushanta Rokka        (trabajo)
  * galeria-02  m2QXm3V7mds  Tsuyoshi Kozu          (resultado)
  * galeria-03  WsE66WTJCwE  Bob van Aubel          (trabajo)
  * galeria-04  a5t48en12Ek  Suzanne Rushton        (resultado)
@@ -66,7 +66,7 @@ type Slot = keyof typeof unsplashData.photos;
 const SUFFIX = " (foto provisoria de Unsplash)";
 
 const altBySlot: Record<Slot, string> = {
-  hero: "Vidriero con gorra atornillando una abertura en la fachada de madera de una casa",
+  hero: "Vidriero sobre una escalera trabajando en una ventana en arco de una fachada",
   about: "Persona con gorra y guantes sosteniendo un marco de ventana antiguo en un taller",
   vidrios: "Manos con guantes negros trabajando un vidrio",
   aluminio: "Martillo y taladro sobre el marco de una ventana durante una reparación",
@@ -78,7 +78,7 @@ const altBySlot: Record<Slot, string> = {
 };
 
 const altGallery = [
-  "Vidriero sobre una escalera trabajando en una ventana en arco de una fachada",
+  "Hombre mayor mirando por una ventana rústica",
   "Puerta de vidrio con marco metálico oscuro hacia un balcón",
   "Persona con un marco de ventana antiguo en un taller",
   "Baño con ducha cerrada con mampara de vidrio",
@@ -192,7 +192,7 @@ export const site: SiteData = {
       image: "/images/servicios/aluminio.jpg",
       provisional: provisional("aluminio"), position: "70% 60%",
     },
-    { id: "mamparas", label: "Mamparas", topic: "mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisional("mamparas"), position: "45% 50%" },
+    { id: "mamparas", label: "Mamparas", topic: "mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisional("mamparas"), position: "72% 50%" },
     {
       id: "cortinas",
       label: "Cortinas plegables en PVC",
@@ -252,8 +252,9 @@ export const navLinks = [
 /** Contenido textual (en español de Uruguay, trato de usted). */
 export const copy = {
   h1: "Venta y colocación de vidrios y espejos",
-  subtitle: `Trabajo a medida y atención directa de ${site.owner}.`,
+  subtitle: `Trabajo a medida y atención directa de ${site.owner} en ${site.neighborhood}, ${site.city}.`,
   heroCta: "Pedir presupuesto por WhatsApp",
+  heroCallCta: "Llamar",
   headerCta: "WhatsApp",
   about: `Somos ${site.name}, un negocio de barrio en ${site.neighborhood}, ${site.city}. Cada trabajo se hace a medida: usted consulta directamente con ${site.owner} y coordina su presupuesto.`,
   aboutLink: "Cómo contactarnos",

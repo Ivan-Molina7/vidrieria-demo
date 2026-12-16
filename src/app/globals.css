@@ -34,6 +34,9 @@
   --ease-motion: cubic-bezier(0.215, 0.61, 0.355, 1);
   --ease-enter: var(--ease-motion);
 
+  /* Superposiciones sobre fotos: marrón casi negro cálido (no el azul-tinta de marca), para no enfriar las fotos. */
+  --scrim: #1a1511;
+
   /* Sombras de la barra superior y de la barra fija móvil (petrol al 35%) */
   --shadow-header: 0 6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
   --shadow-sticky: 0 -6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
@@ -266,6 +269,54 @@ a {
   width: 38%;
   background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.08) 50%, transparent 100%);
   will-change: transform;
+}
+
+/* Superposiciones de fotos: degradados con la mínima opacidad que mantiene el contraste AA del texto
+   blanco (≥ 4.5:1 incluso sobre la zona más clara). El resto de la foto conserva su color. */
+.scrim-hero {
+  /* Móvil: el texto va abajo; degradado vertical. */
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scrim) 86%, transparent) 0%,
+    color-mix(in srgb, var(--scrim) 76%, transparent) 55%,
+    color-mix(in srgb, var(--scrim) 12%, transparent) 100%
+  );
+}
+
+.scrim-band {
+  background: color-mix(in srgb, var(--scrim) 74%, transparent);
+}
+
+.scrim-panel {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scrim) 88%, transparent) 0%,
+    color-mix(in srgb, var(--scrim) 78%, transparent) 38%,
+    color-mix(in srgb, var(--scrim) 0%, transparent) 72%
+  );
+}
+
+@media (min-width: 640px) {
+  .scrim-hero {
+    /* Escritorio: solo del lado del texto. */
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--scrim) 80%, transparent) 0%,
+      color-mix(in srgb, var(--scrim) 76%, transparent) 55%,
+      color-mix(in srgb, var(--scrim) 0%, transparent) 100%
+    );
+  }
+}
+
+@media (min-width: 768px) {
+  .scrim-band {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--scrim) 78%, transparent) 0%,
+      color-mix(in srgb, var(--scrim) 68%, transparent) 50%,
+      color-mix(in srgb, var(--scrim) 25%, transparent) 100%
+    );
+  }
 }
 
 /* Paneles de servicios: apilados en móvil, 2 columnas en tablet, 4 en escritorio.

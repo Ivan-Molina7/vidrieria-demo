@@ -22,7 +22,7 @@ búsqueda si hace falta.
 
 | Espacio | Autor (Unsplash) | Foto |
 |---|---|---|
-| hero | Jimmy Nilsson Masth | https://unsplash.com/photos/UovTD1dG-lA |
+| hero | Zack Yeo | https://unsplash.com/photos/yTnxF9i7144 |
 | about | Bob van Aubel | https://unsplash.com/photos/YbPzTyHycS4 |
 | vidrios | Jakub Żerdzicki | https://unsplash.com/photos/eit0yNwi_AE |
 | aluminio | Annie Spratt | https://unsplash.com/photos/1j0NFW5fZUI |
@@ -31,7 +31,7 @@ búsqueda si hace falta.
 | banda | Dominique Stueben | https://unsplash.com/photos/nrAFl2kORSs |
 | contacto | Surinder Singh | https://unsplash.com/photos/DWz1CeK4za0 |
 | formulario | Marija Zaric | https://unsplash.com/photos/5OSubEpW9Cg |
-| galeria-01 | Zack Yeo | https://unsplash.com/photos/yTnxF9i7144 |
+| galeria-01 | Sushanta Rokka | https://unsplash.com/photos/JNEIllCSGwU |
 | galeria-02 | Tsuyoshi Kozu | https://unsplash.com/photos/m2QXm3V7mds |
 | galeria-03 | Bob van Aubel | https://unsplash.com/photos/WsE66WTJCwE |
 | galeria-04 | Suzanne Rushton | https://unsplash.com/photos/a5t48en12Ek |
@@ -73,8 +73,7 @@ Tercera ronda (tono cálido y humano): hero, "Quiénes somos", los 4 paneles de 
 de "Nuestros trabajos" y las 12 fotos de la galería (7 de trabajo real, 5 de resultados) son
 PROVISORIAS. Reemplazar con: `hero.jpg`, `local.jpg`, `aluminio-banda.jpg`,
 `servicios/{vidrios,aluminio,mamparas,cortinas}.jpg` y `trabajos/trabajo-01.jpg` … `trabajo-12.jpg`.
-Sin logos, marcas ni texto visibles. Nota: el hero (UovTD1dG-lA) muestra un taladro con marca
-apenas visible; al ser provisorio, se cambia con la foto real.
+Sin logos, marcas ni texto visibles. El hero se muestra ampliado y desplazado a la derecha (CSS) para dejar libre el lado del texto.
 
 Registro de descargas (regla de Unsplash): `node scripts/fetch-unsplash.mjs --track`. Si la API
 responde 403 por límite de uso, repetir pasados unos minutos (guarda el avance en cada paso).
