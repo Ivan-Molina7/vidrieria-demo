@@ -42,7 +42,7 @@ export function Gallery() {
             />
             </ParallaxLayer>
           </div>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/70" />
+          <div aria-hidden="true" className="scrim-band absolute inset-0 -z-10" />
           <div data-sweep aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[5] overflow-hidden">
             <div className="sweep-band" />
           </div>

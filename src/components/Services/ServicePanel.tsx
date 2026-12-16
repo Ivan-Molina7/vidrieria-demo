@@ -32,11 +32,8 @@ export function ServicePanel({ service }: { service: Service }) {
         />
       </div>
       <span aria-hidden="true" className="shine -z-10" />
-      {/* Degradé oscuro bajo el texto: el texto blanco queda sobre ≥ 74% de tinta en su zona. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--ink)_92%,transparent)_0%,color-mix(in_srgb,var(--ink)_78%,transparent)_45%,color-mix(in_srgb,var(--ink)_15%,transparent)_100%)]"
-      />
+      {/* Degradado cálido solo en la parte baja, donde va el texto. */}
+      <div aria-hidden="true" className="scrim-panel absolute inset-0 -z-10" />
 
       <div className="flex w-full flex-col justify-end p-6">
         <h3 className="text-[1.375rem] leading-tight text-white">{service.label}</h3>
