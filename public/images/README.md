@@ -69,11 +69,11 @@ Google Maps por búsqueda de la dirección "Aries 3358, Montevideo, Uruguay" (si
 
 ### Fotos provisorias pendientes de reemplazo por fotos reales de Walter
 
-Tercera ronda (tono cálido y humano): hero, "Quiénes somos", los 4 paneles de servicios, la banda
-de "Nuestros trabajos" y las 12 fotos de la galería (7 de trabajo real, 5 de resultados) son
-PROVISORIAS. Reemplazar con: `hero.jpg`, `local.jpg`, `aluminio-banda.jpg`,
-`servicios/{vidrios,aluminio,mamparas,cortinas}.jpg` y `trabajos/trabajo-01.jpg` … `trabajo-12.jpg`.
-Sin logos, marcas ni texto visibles. El hero se muestra ampliado y desplazado a la derecha (CSS) para dejar libre el lado del texto.
+Ya son reales: `hero.jpg` (hero) y `nosotros.jpg` ("Quiénes somos"); las provisorias de Unsplash
+de esos dos espacios quedan solo como respaldo si faltara el archivo. Siguen PROVISORIAS: los 4
+paneles de servicios, la banda de "Nuestros trabajos" y las 12 fotos de la galería. Reemplazar con:
+`aluminio-banda.jpg`, `servicios/{vidrios,aluminio,mamparas,cortinas}.jpg` y
+`trabajos/trabajo-01.jpg` … `trabajo-12.jpg`. Sin logos, marcas ni texto visibles.
 
 Registro de descargas (regla de Unsplash): `node scripts/fetch-unsplash.mjs --track`. Si la API
 responde 403 por límite de uso, repetir pasados unos minutos (guarda el avance en cada paso).

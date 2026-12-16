@@ -22,14 +22,14 @@ export function About() {
             data-a="mask"
             className="relative aspect-[4/3] w-full overflow-hidden md:col-span-6 md:aspect-[5/6]"
           >
-            {/* PROVISORIO: foto de Bob van Aubel en Unsplash (id YbPzTyHycS4). Ver src/data/site.ts. */}
+            {/* Foto real en /public/images/nosotros.jpg; si faltara, cae a la provisoria de Unsplash (src/data/site.ts). */}
             <Media
               provisional={site.media.aboutProvisional}
               width={1000}
-              src={site.media.local}
-              alt={`Frente del local de ${site.name}`}
+              src={site.media.about}
+              alt="Dos vidrieros con casco llevando el marco de una ventana para colocarla"
               placeholderLabel="Foto del local (pendiente)"
-              className="object-[50%_40%]"
+              className="object-[20%_40%]"
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
             />
           </div>

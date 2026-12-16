@@ -155,6 +155,8 @@ export interface SiteData {
     heroProvisional?: UnsplashPhoto;
     /** Foto del local (Quiénes somos y Contacto). */
     local: string;
+    /** Foto de "Quiénes somos" (solo esa sección; el contacto usa `local`). */
+    about: string;
     aboutProvisional?: UnsplashPhoto;
     contactProvisional?: UnsplashPhoto;
     /** Fondo de la franja de aluminio. */
@@ -214,6 +216,7 @@ export const site: SiteData = {
     hero: "/images/hero.jpg",
     heroProvisional: provisional("hero"),
     local: "/images/local.jpg",
+    about: "/images/nosotros.jpg",
     aboutProvisional: provisional("about"),
     contactProvisional: provisional("contacto"),
     banda: "/images/aluminio-banda.jpg",

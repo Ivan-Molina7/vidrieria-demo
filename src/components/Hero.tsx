@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 
 export function Hero() {
   // PROVISORIO: si no hay foto real en /public/images/hero.jpg, se usa la de Unsplash.
-  const { src, provisional } = resolveImage(site.media.hero, site.media.heroProvisional, 2400);
+  const { src, provisional } = resolveImage(site.media.hero, site.media.heroProvisional, 1920);
 
   return (
     <section
@@ -17,15 +17,19 @@ export function Hero() {
       className="on-dark relative isolate flex min-h-[540px] items-end overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(500px,46vw,660px)] sm:min-h-0 sm:items-center"
     >
       {src ? (
-        /* PROVISORIO: foto de Zack Yeo en Unsplash (id yTnxF9i7144).
-           Crédito completo en src/data/site.ts y public/images/README.md. */
+        /* Foto real en /public/images/hero.jpg; si faltara, cae a la provisoria de Unsplash
+           (crédito en src/data/site.ts y public/images/README.md). */
         <Image
           src={src}
-          alt={provisional ? provisional.alt : `${site.name}, Montevideo`}
+          alt={
+            provisional
+              ? provisional.alt
+              : "Vidriero arrodillado colocando una puerta corrediza de aluminio y vidrio en el patio de una casa"
+          }
           fill
           priority
           sizes="100vw"
-          className="-z-20 object-cover object-[40%_50%] sm:!left-0 sm:!w-[155%] sm:!max-w-none"
+          className="-z-20 object-cover object-[65%_50%]"
         />
       ) : (
         <div aria-hidden="true" className="glass-reflection absolute inset-0 -z-20" />
