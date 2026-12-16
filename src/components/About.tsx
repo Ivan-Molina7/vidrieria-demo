@@ -22,13 +22,14 @@ export function About() {
             data-a="mask"
             className="relative aspect-[4/3] w-full overflow-hidden md:col-span-6 md:aspect-[5/6]"
           >
-            {/* PROVISORIO: foto de Maven Cost Segregation en Unsplash (id JSybkRgSy0U). Ver src/data/site.ts. */}
+            {/* PROVISORIO: foto de Smart Renovations en Unsplash (id vkIgPbAIcoE, galeria-02), reutilizada. Ver src/data/site.ts. */}
             <Media
               provisional={site.media.aboutProvisional}
               width={1000}
               src={site.media.local}
               alt={`Frente del local de ${site.name}`}
               placeholderLabel="Foto del local (pendiente)"
+              className="object-[75%_50%]"
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
             />
           </div>

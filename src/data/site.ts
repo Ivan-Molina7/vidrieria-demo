@@ -36,11 +36,12 @@ export interface UnsplashPhoto {
  * exacta (el mapa se busca por dirección "Aries 3358, Montevideo, Uruguay").
  *
  * Créditos (espacio, id de Unsplash, fotógrafo):
- * hero        36sT8qsdm7U  Desmond Charles Mushi
- * about       JSybkRgSy0U  Maven Cost Segregation
- * vidrios     WCdkNhlrvoI  mindeurle lee
- * aluminio    jMC2Ycq5a-k  Brusk Dede
- * mamparas    ckdoA-tv9uw  Clay Banks
+ * hero        = galeria-07 (m2QXm3V7mds)  Tsuyoshi Kozu
+ * about       = galeria-02 (vkIgPbAIcoE)  Smart Renovations
+ * vidrios     = galeria-06 (7Z2OTozIY_0)  Clay Banks
+ * aluminio    = galeria-08 (6x_u-OHg7gw)  Emily Wang
+ * mamparas    = galeria-01 (Dk_o7KQyGkI)  Lotus Design N Print
+ * (las fotos anteriores de hero y about, 36sT8qsdm7U y JSybkRgSy0U, ya no se usan)
  * cortinas    G_HbqSNhYzo  engin akyurt
  * banda       ysgELOy_t0c  Alex Perz
  * contacto    DWz1CeK4za0  Surinder Singh
@@ -116,6 +117,8 @@ export interface Service {
   image: string;
   /** PROVISORIO: foto de Unsplash mientras no exista la del cliente. */
   provisional?: UnsplashPhoto;
+  /** Encuadre de la foto (object-position) en los paneles altos. */
+  position?: string;
 }
 
 export interface SiteData {
@@ -179,15 +182,15 @@ export const site: SiteData = {
   phone: { display: "2511 6340", href: "tel:+59825116340", e164: "+59825116340" },
   whatsapp: { display: "094 292 762", number: "59894292762" },
   services: [
-    { id: "vidrios", label: "Vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisional("vidrios") },
+    { id: "vidrios", label: "Vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisionalGallery[5], position: "25% 50%" },
     {
       id: "aluminio",
       label: "Ventanas y puertas de aluminio",
       description: "Trabajamos con aluminio y vidrio, según su medida.",
       image: "/images/servicios/aluminio.jpg",
-      provisional: provisional("aluminio"),
+      provisional: provisionalGallery[7], position: "55% 50%",
     },
-    { id: "mamparas", label: "Mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisional("mamparas") },
+    { id: "mamparas", label: "Mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisionalGallery[0], position: "15% 50%" },
     {
       id: "cortinas",
       label: "Cortinas plegables en PVC",
@@ -206,9 +209,11 @@ export const site: SiteData = {
 
   media: {
     hero: "/images/hero.jpg",
-    heroProvisional: provisional("hero"),
+    // PROVISORIO: reutiliza galeria-07 (Tsuyoshi Kozu, Unsplash 'm2QXm3V7mds'): puerta de aluminio con luz natural.
+    heroProvisional: provisionalGallery[6],
     local: "/images/local.jpg",
-    aboutProvisional: provisional("about"),
+    // PROVISORIO: reutiliza galeria-02 (Smart Renovations, Unsplash 'vkIgPbAIcoE'): mampara de ducha terminada.
+    aboutProvisional: provisionalGallery[1],
     contactProvisional: provisional("contacto"),
     banda: "/images/aluminio-banda.jpg",
     bandaProvisional: provisional("banda"),

@@ -16,7 +16,7 @@ export function Hero() {
       className="on-dark relative isolate flex min-h-[480px] items-center overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(420px,38vw,560px)] sm:min-h-0"
     >
       {src ? (
-        /* PROVISORIO: foto de Desmond Charles Mushi en Unsplash (id 36sT8qsdm7U).
+        /* PROVISORIO: foto de Tsuyoshi Kozu en Unsplash (id m2QXm3V7mds, galeria-07), reutilizada.
            Crédito completo en src/data/site.ts y public/images/README.md. */
         <Image
           src={src}
@@ -34,7 +34,7 @@ export function Hero() {
       <div data-hero-glass aria-hidden="true" className="hero-glass absolute inset-0 -z-[15]" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-ink/70 sm:bg-transparent sm:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--ink)_75%,transparent),color-mix(in_srgb,var(--ink)_20%,transparent))]"
+        className="absolute inset-0 -z-10 bg-ink/75 sm:bg-transparent sm:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--ink)_82%,transparent)_0%,color-mix(in_srgb,var(--ink)_74%,transparent)_45%,color-mix(in_srgb,var(--ink)_25%,transparent)_100%)]"
       />
       <div data-sweep aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[5] overflow-hidden">
         <div className="sweep-band" />

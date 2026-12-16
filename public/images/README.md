@@ -22,11 +22,11 @@ búsqueda si hace falta.
 
 | Espacio | Autor (Unsplash) | Foto |
 |---|---|---|
-| hero | Desmond Charles Mushi | https://unsplash.com/photos/man-working-on-glass-panel-36sT8qsdm7U |
-| about | Maven Cost Segregation | https://unsplash.com/photos/vacant-storefront-with-black-metal-frame-JSybkRgSy0U |
-| vidrios | mindeurle lee | https://unsplash.com/photos/a-round-mirror-on-a-shelf-with-a-tag-WCdkNhlrvoI |
-| aluminio | Brusk Dede | https://unsplash.com/photos/white-metal-framed-window-jMC2Ycq5a-k |
-| mamparas | Clay Banks | https://unsplash.com/photos/a-bathroom-with-two-sinks-a-toilet-and-a-shower-ckdoA-tv9uw |
+| hero (reutiliza galeria-07) | Tsuyoshi Kozu | https://unsplash.com/photos/m2QXm3V7mds |
+| about (reutiliza galeria-02) | Smart Renovations | https://unsplash.com/photos/vkIgPbAIcoE |
+| vidrios (reutiliza galeria-06) | Clay Banks | https://unsplash.com/photos/7Z2OTozIY_0 |
+| aluminio (reutiliza galeria-08) | Emily Wang | https://unsplash.com/photos/6x_u-OHg7gw |
+| mamparas (reutiliza galeria-01) | Lotus Design N Print | https://unsplash.com/photos/Dk_o7KQyGkI |
 | cortinas | engin akyurt | https://unsplash.com/photos/a-close-up-of-a-window-with-white-blinds-G_HbqSNhYzo |
 | banda | Alex Perz | https://unsplash.com/photos/sliding-door-beside-wall-ysgELOy_t0c |
 | contacto | Surinder Singh | https://unsplash.com/photos/exterior-view-of-a-small-shop-with-large-display-windows-DWz1CeK4za0 |
@@ -66,3 +66,9 @@ Cuando todas estén reemplazadas, puede quitar `provisional` y los campos `*Prov
 
 La **ciudad** (Montevideo) y la **ubicación exacta**. El mapa de la parte baja es un iframe de
 Google Maps por búsqueda de la dirección "Aries 3358, Montevideo, Uruguay" (sin clave de API).
+
+### Fotos provisorias pendientes de reemplazo por fotos reales
+
+Hero, "Quiénes somos" y los paneles de servicios (vidrios, aluminio y mamparas) reutilizan fotos
+de la galería (PROVISORIO). Reemplazar con: `hero.jpg`, `local.jpg` y
+`servicios/{vidrios,aluminio,mamparas,cortinas}.jpg`. Sin logos, marcas ni texto visibles.
