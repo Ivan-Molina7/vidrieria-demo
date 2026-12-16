@@ -268,6 +268,62 @@ a {
   will-change: transform;
 }
 
+/* Paneles de servicios: apilados en móvil, 2 columnas en tablet, 4 en escritorio.
+   Con cursor (≥1024px) el panel bajo el cursor o con foco se expande y muestra el detalle. */
+.svc-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .svc-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .svc-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .svc-list {
+    display: flex;
+    height: 30rem;
+  }
+
+  .svc-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    transition: flex-grow var(--duration-enter) var(--ease-motion);
+  }
+
+  .svc-panel:hover,
+  .svc-panel:focus-within {
+    flex-grow: 1.7;
+  }
+
+  /* Ancho fijo para que el texto no se reacomode mientras el panel se expande. */
+  .svc-more {
+    width: 17rem;
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity var(--duration-short) var(--ease-motion),
+      translate var(--duration-short) var(--ease-motion);
+  }
+
+  .svc-panel:hover .svc-more,
+  .svc-panel:focus-within .svc-more {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 /* Hover de tarjetas y fotos: elevación leve + brillo sutil + zoom mínimo, con los tokens de movimiento. */
 .lift {
   transition-property: translate, box-shadow;
@@ -393,5 +449,10 @@ a {
 
   .lift:hover {
     translate: none;
+  }
+
+  /* Paneles de servicios: se expanden sin animar. */
+  .svc-panel {
+    transition: none !important;
   }
 }

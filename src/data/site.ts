@@ -111,6 +111,8 @@ export interface Service {
   id: ServiceId;
   /** Etiqueta de la tarjeta (se muestra en mayúsculas por CSS). */
   label: string;
+  /** Cómo se nombra el servicio en el mensaje de WhatsApp ("Hola, quiero consultar por …"). */
+  topic: string;
   /** Una línea distinta por servicio. */
   description: string;
   /** Imagen opcional en /public. Si el archivo no existe, se usa un placeholder. */
@@ -182,18 +184,20 @@ export const site: SiteData = {
   phone: { display: "2511 6340", href: "tel:+59825116340", e164: "+59825116340" },
   whatsapp: { display: "094 292 762", number: "59894292762" },
   services: [
-    { id: "vidrios", label: "Vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisionalGallery[5], position: "25% 50%" },
+    { id: "vidrios", label: "Vidrios y espejos", topic: "vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisionalGallery[5], position: "25% 50%" },
     {
       id: "aluminio",
       label: "Ventanas y puertas de aluminio",
+      topic: "ventanas y puertas de aluminio",
       description: "Trabajamos con aluminio y vidrio, según su medida.",
       image: "/images/servicios/aluminio.jpg",
       provisional: provisionalGallery[7], position: "55% 50%",
     },
-    { id: "mamparas", label: "Mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisionalGallery[0], position: "15% 50%" },
+    { id: "mamparas", label: "Mamparas", topic: "mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisionalGallery[0], position: "15% 50%" },
     {
       id: "cortinas",
       label: "Cortinas plegables en PVC",
+      topic: "cortinas plegables en PVC",
       description: "Colocamos cortinas plegables en PVC, a su medida.",
       image: "/images/servicios/cortinas.jpg",
       provisional: provisional("cortinas"),

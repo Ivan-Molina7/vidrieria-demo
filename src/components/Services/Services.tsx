@@ -1,7 +1,7 @@
 import { AppWindow } from "lucide-react";
 import { copy, site } from "@/data/site";
 import { ServiceBand } from "./ServiceBand";
-import { ServiceCard } from "./ServiceCard";
+import { ServicePanel } from "./ServicePanel";
 
 export function Services() {
   return (
@@ -13,9 +13,9 @@ export function Services() {
           icon={<AppWindow size={48} strokeWidth={1.75} />}
         />
         <div className="container-std mt-8">
-          <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          <ul className="svc-list">
             {site.services.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <ServicePanel key={service.id} service={service} />
             ))}
           </ul>
         </div>

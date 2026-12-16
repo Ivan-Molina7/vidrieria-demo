@@ -14,6 +14,8 @@ interface Props {
   provisional?: UnsplashPhoto;
   /** Ancho a pedir a Unsplash para la foto provisoria. */
   width?: number;
+  /** Encuadre de la foto (object-position CSS). */
+  position?: string;
 }
 
 /**
@@ -31,6 +33,7 @@ export function Media({
   className = "",
   provisional,
   width = 1200,
+  position,
 }: Props) {
   const image = resolveImage(src, provisional, width);
   if (!image.src) return <ImagePlaceholder label={placeholderLabel} />;
@@ -41,6 +44,7 @@ export function Media({
       fill
       sizes={sizes}
       priority={priority}
+      style={position ? { objectPosition: position } : undefined}
       className={`object-cover ${className}`}
     />
   );
