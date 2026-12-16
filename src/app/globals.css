@@ -324,26 +324,6 @@ a {
   }
 }
 
-/* Marco de ventana (solo "Quiénes somos"): línea fina neutra alrededor de la foto, con un filete
-   interior y una única división vertical discreta. */
-.window-frame {
-  --frame: color-mix(in srgb, var(--petrol) 32%, var(--glass));
-  border: 1px solid var(--frame);
-  padding: 0.625rem;
-}
-
-.window-frame > div {
-  outline: 1px solid var(--frame);
-}
-
-.window-frame-bar {
-  position: absolute;
-  inset-block: 0;
-  left: calc(50% - 1px);
-  width: 2px;
-  background: rgb(255 255 255 / 0.55);
-}
-
 /* Hover de tarjetas y fotos: elevación leve + brillo sutil + zoom mínimo, con los tokens de movimiento. */
 .lift {
   transition-property: translate, box-shadow;
