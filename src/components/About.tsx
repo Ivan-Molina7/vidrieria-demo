@@ -18,9 +18,11 @@ export function About() {
     >
       <div className="container-std">
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
+          {/* Marco fino tipo ventana de aluminio (solo aquí): línea de 1px y una división central. */}
+          <div className="window-frame md:col-span-6">
           <div
             data-a="mask"
-            className="relative aspect-[4/3] w-full overflow-hidden md:col-span-6 md:aspect-[5/6]"
+            className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[5/6]"
           >
             {/* PROVISORIO: foto de Smart Renovations en Unsplash (id vkIgPbAIcoE, galeria-02), reutilizada. Ver src/data/site.ts. */}
             <Media
@@ -32,6 +34,8 @@ export function About() {
               className="object-[75%_50%]"
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
             />
+            <span aria-hidden="true" className="window-frame-bar" />
+          </div>
           </div>
 
           <div className="md:col-span-6">
