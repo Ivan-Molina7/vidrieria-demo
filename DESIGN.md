@@ -88,7 +88,7 @@ La composición reproduce la referencia (hero fotográfico con texto a la izquie
 - Petróleo como marca; verde solo como color de acción (CTA).
 - Superficies azul-vidrio pálido y reflejos diagonales tenues como único adorno.
 - Esquinas casi rectas: 4px en botones e inputs, 2px en detalles mínimos, 0 en imágenes y tarjetas con foto. Sin pills ni cápsulas.
-- Sin glassmorphism ni blur; sin parallax, contadores ni carruseles.
+- Concepto "vidrio pulido" (rama mejora-visual): movimiento sobrio con GSAP (entradas escalonadas, máscara en imágenes, parallax muy leve solo en escritorio, panel esmerilado en el hero, barrido de luz ≤0.08). Duraciones 0.6–0.9 s y un solo easing (`--ease-motion`, `src/lib/motion.ts`). Sin contadores ni carruseles; sin scroll suave ni pin; todo se apaga con prefers-reduced-motion.
 
 ## Colors
 
@@ -122,7 +122,7 @@ Paleta fría y contenida: tinta oscura, petróleo de marca, superficies de vidri
 
 ## Layout
 
-Contenedores: angosto 960px, estándar 1200px, ancho 1440px; padding lateral 24px (16px en móvil). Separación vertical entre secciones: clamp(3.5rem, 6vw, 6rem). Separación entre componentes 1–1.5rem. Breakpoints: menú hamburguesa bajo 900px; "Acerca de" y contacto 50/50 hasta 768px; servicios 4 → 2 → 1 columnas; galería 4 → 3 → 2.
+Un único contenedor de 1200px (`.container-std`) para todo el contenido; fondos y bandas de borde a borde; padding lateral 24px. Separación vertical entre secciones: clamp(3.5rem, 6vw, 6rem). Separación entre componentes 1–1.5rem. Breakpoints: menú hamburguesa bajo 900px; "Acerca de" y contacto 50/50 hasta 768px; servicios 4 → 2 → 1 columnas; galería 4 → 3 → 2.
 
 ## Elevation & Depth
 
@@ -155,7 +155,7 @@ Header sticky de 72px, fondo blanco, borde inferior azul-vidrio; enlaces en may�
 ### Don't
 - No inventar años de experiencia, clientes, testimonios, garantías, precios, horarios, redes ni zonas de cobertura.
 - No copiar logo, fotos, textos ni datos de Vidriería Agraciada (solo es referencia visual).
-- No usar glassmorphism, parallax, contadores ni carruseles.
+- No usar contadores ni carruseles; el blur y el parallax solo en los usos descritos arriba (hero y fondos), nunca animando un backdrop-filter grande de forma continua.
 - No aplicar `bolder`, `quieter`, `overdrive`, `distill`, `delight` ni `craft` (cambian la estética).
 
 ### Excepciones registradas

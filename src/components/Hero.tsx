@@ -29,10 +29,16 @@ export function Hero() {
       ) : (
         <div aria-hidden="true" className="glass-reflection absolute inset-0 -z-20" />
       )}
+      {/* Panel de vidrio esmerilado: blur estático; MotionProvider solo anima su opacidad
+          (borroso → nítido con el scroll). Solo escritorio y con movimiento permitido. */}
+      <div data-hero-glass aria-hidden="true" className="hero-glass absolute inset-0 -z-[15]" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-ink/70 sm:bg-transparent sm:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--ink)_75%,transparent),color-mix(in_srgb,var(--ink)_20%,transparent))]"
       />
+      <div data-sweep aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[5] overflow-hidden">
+        <div className="sweep-band" />
+      </div>
 
       <div className="container-std pb-6 pt-14 sm:pt-12">
         <div className="max-w-[34rem]">

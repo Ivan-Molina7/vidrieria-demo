@@ -244,8 +244,8 @@ a {
 /* Panel esmerilado del hero: el blur es estático; solo se anima su opacidad. */
 .hero-glass {
   background-color: rgb(255 255 255 / 0.1);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 /* Barrido de luz: gradiente diagonal con opacidad máxima 0.08. */
