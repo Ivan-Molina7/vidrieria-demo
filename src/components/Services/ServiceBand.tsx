@@ -13,7 +13,7 @@ interface Props {
 /** Cabecera de franja: icono de línea de 48px + H3 + párrafo corto. */
 export function ServiceBand({ titleId, title, text, icon, light = false }: Props) {
   return (
-    <div className="container-narrow">
+    <div className="container-std">
       <div className="flex items-start gap-5">
         <span aria-hidden="true" className={`mt-1 shrink-0 ${light ? "text-white" : "text-petrol"}`}>
           {icon}

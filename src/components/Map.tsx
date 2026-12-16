@@ -23,7 +23,8 @@ export function MapSection() {
         allowFullScreen
         className="h-full w-full border-0"
       />
-      <div className="pointer-events-none absolute bottom-10 left-[var(--gutter)] flex max-w-[calc(100%-2*var(--gutter)-4.5rem)] flex-col items-start gap-2 sm:max-w-none sm:flex-row sm:items-stretch sm:gap-3">
+      <div className="container-std pointer-events-none absolute inset-x-0 bottom-10">
+       <div className="flex max-w-[calc(100%-4.5rem)] flex-col items-start gap-2 sm:max-w-none sm:flex-row sm:items-stretch sm:gap-3">
         <address className="pointer-events-auto flex min-h-11 items-center gap-2 rounded-[var(--radius)] border border-glass-border bg-white px-4 py-2 text-base font-semibold not-italic text-ink shadow-soft">
           <MapPin size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-petrol" />
           <span>{fullAddress}</span>
@@ -36,6 +37,7 @@ export function MapSection() {
         >
           Cómo llegar
         </Button>
+       </div>
       </div>
     </section>
   );

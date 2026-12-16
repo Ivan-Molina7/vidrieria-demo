@@ -36,19 +36,11 @@
 
   --shadow-soft: 0 1px 2px rgba(14, 79, 99, 0.08), 0 8px 24px -12px rgba(14, 79, 99, 0.25);
 
-  --container-narrow: 960px;
   --container-std: 1200px;
-  --container-wide: 1440px;
-  --gutter: 16px;
+  --gutter: 24px;
   --space-section: clamp(3.5rem, 6vw, 6rem);
   --space-block: 1.25rem;
   --header-h: 72px;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --gutter: 24px;
-  }
 }
 
 @theme inline {
@@ -160,24 +152,12 @@ a {
   box-shadow: inset 0 0 0 3px var(--petrol);
 }
 
-.container-narrow,
-.container-std,
-.container-wide {
+/* Único contenedor del sitio: 1200px de contenido, centrado, con gutter lateral (24px desde 640px). */
+.container-std {
   margin-inline: auto;
   padding-inline: var(--gutter);
   width: 100%;
-}
-
-.container-narrow {
-  max-width: calc(var(--container-narrow) + 2 * var(--gutter));
-}
-
-.container-std {
   max-width: calc(var(--container-std) + 2 * var(--gutter));
-}
-
-.container-wide {
-  max-width: var(--container-wide);
 }
 
 .section-y {

@@ -56,7 +56,7 @@ export function Header() {
         scrolled ? "shadow-header" : ""
       }`}
     >
-      <div className="container-wide flex h-full items-center justify-between gap-4">
+      <div className="container-std flex h-full items-center justify-between gap-4">
         <a href="#inicio" aria-label={`${site.name}, ir al inicio`} className="interactive no-underline hover:opacity-80">
           <Logo />
         </a>

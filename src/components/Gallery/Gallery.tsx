@@ -52,7 +52,7 @@ export function Gallery() {
             light
           />
         </div>
-        <div className="container-wide mt-10">
+        <div className="container-std mt-10">
           <div className="text-center [&>span]:mx-auto">
             <SectionTitle id="galeria-title" bar>
               {copy.galleryTitle}
