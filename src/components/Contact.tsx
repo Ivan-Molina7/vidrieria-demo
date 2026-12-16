@@ -4,7 +4,6 @@ import { fullAddress, mapsDirectionsUrl, site } from "@/data/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "./ui/Button";
 import { Media } from "./ui/Media";
-import { Reveal } from "./ui/Reveal";
 import { SectionTitle } from "./ui/SectionTitle";
 import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 
@@ -32,9 +31,8 @@ export function Contact() {
   return (
     <section id="contacto" aria-labelledby="contact-title" className="pb-[var(--space-section)]">
       <div className="container-std">
-        <Reveal>
           <div className="grid shadow-soft md:grid-cols-12">
-            <div className="relative min-h-[300px] md:order-first md:col-span-7 md:min-h-[460px]">
+            <div data-a="mask" className="relative min-h-[300px] md:order-first md:col-span-7 md:min-h-[460px]">
               {/* PROVISORIO: foto de Surinder Singh en Unsplash (id DWz1CeK4za0). Ver src/data/site.ts. */}
               <Media
                 provisional={site.media.contactProvisional}
@@ -46,7 +44,7 @@ export function Contact() {
               />
             </div>
 
-            <div className="order-first bg-glass p-8 sm:p-10 md:order-none md:col-span-5">
+            <div data-a className="order-first bg-glass p-8 sm:p-10 md:order-none md:col-span-5">
               <SectionTitle id="contact-title" bar>
                 Contacto
               </SectionTitle>
@@ -106,7 +104,6 @@ export function Contact() {
               </div>
             </div>
           </div>
-        </Reveal>
       </div>
     </section>
   );

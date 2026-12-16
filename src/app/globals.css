@@ -27,8 +27,12 @@
      micro = hover, foco y cambios de estado; enter = entradas (secciones, menú, lightbox, errores). */
   --duration-micro: 150ms;
   --ease-micro: cubic-bezier(0.2, 0, 0, 1);
-  --duration-enter: 280ms;
-  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Un solo conjunto de duraciones y un solo easing (suave, sin rebotes). Espejo en src/lib/motion.ts. */
+  --duration-short: 0.6s;
+  --duration-enter: 0.7s;
+  --duration-long: 0.9s;
+  --ease-motion: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-enter: var(--ease-motion);
 
   /* Sombras de la barra superior y de la barra fija móvil (petrol al 35%) */
   --shadow-header: 0 6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
@@ -218,19 +222,81 @@ a {
     linear-gradient(115deg, transparent 0 62%, rgba(255, 255, 255, 0.4) 62% 65%, transparent 65% 100%);
 }
 
-/* Aparición breve de secciones */
-[data-reveal="hidden"] {
+/* Entradas al hacer scroll (las anima MotionProvider con GSAP).
+   `anim` la pone un script en <head> solo si no hay prefers-reduced-motion; sin ella, todo visible. */
+.anim [data-a]:not([data-a="in"]) {
   opacity: 0;
-  transform: translateY(8px);
 }
 
-[data-reveal="shown"] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--duration-enter) var(--ease-enter),
-    transform var(--duration-enter) var(--ease-enter);
+/* Capas de efectos: apagadas por defecto; solo existen en escritorio y con movimiento permitido. */
+[data-hero-glass],
+[data-sweep] {
+  display: none;
 }
+
+@media (min-width: 768px) {
+  .anim [data-hero-glass],
+  .anim [data-sweep] {
+    display: block;
+  }
+}
+
+/* Panel esmerilado del hero: el blur es estático; solo se anima su opacidad. */
+.hero-glass {
+  background-color: rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Barrido de luz: gradiente diagonal con opacidad máxima 0.08. */
+.sweep-band {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.08) 50%, transparent 100%);
+  will-change: transform;
+}
+
+/* Hover de tarjetas y fotos: elevación leve + brillo sutil + zoom mínimo, con los tokens de movimiento. */
+.lift {
+  transition-property: translate, box-shadow;
+  transition-duration: var(--duration-short);
+  transition-timing-function: var(--ease-motion);
+}
+
+@media (hover: hover) {
+  .lift:hover {
+    translate: 0 -4px;
+    box-shadow:
+      0 2px 4px rgba(14, 79, 99, 0.08),
+      0 16px 32px -14px rgba(14, 79, 99, 0.35);
+  }
+
+  .lift:hover .zoom-img,
+  .group:hover .zoom-img {
+    scale: 1.04;
+  }
+
+  .lift:hover .shine,
+  .group:hover .shine {
+    opacity: 1;
+  }
+}
+
+.zoom-img {
+  transition: scale var(--duration-short) var(--ease-motion);
+}
+
+.shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.22) 50%, transparent 70%);
+  transition: opacity var(--duration-short) var(--ease-motion);
+}
+
 
 /* Mensajes de error del formulario: entrada con fade. */
 @keyframes fade-in {
@@ -315,7 +381,7 @@ a {
     rotate: none !important;
   }
 
-  [data-reveal] {
-    opacity: 1 !important;
+  .lift:hover {
+    translate: none;
   }
 }

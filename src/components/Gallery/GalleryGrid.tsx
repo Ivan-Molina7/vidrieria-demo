@@ -28,7 +28,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
         {items.map((item, i) => (
           <li
             key={i}
-            className="relative aspect-[5/3] overflow-hidden bg-glass shadow-soft"
+            data-a="mask"
+            className="lift relative aspect-[5/3] overflow-hidden bg-glass shadow-soft"
           >
             {item.src ? (
               <button
@@ -42,8 +43,9 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                   alt={item.alt}
                   fill
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover transition-[scale,opacity] duration-[var(--duration-micro)] ease-[var(--ease-micro)] motion-safe:group-hover:scale-[1.03] motion-reduce:group-hover:opacity-85"
+                  className="zoom-img object-cover"
                 />
+                <span aria-hidden="true" className="shine" />
               </button>
             ) : (
               <ImagePlaceholder label="Foto de trabajo" />

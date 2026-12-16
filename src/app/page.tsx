@@ -7,6 +7,7 @@ import { Header } from "@/components/Header/Header";
 import { TopBar } from "@/components/Header/TopBar";
 import { Hero } from "@/components/Hero";
 import { MapSection } from "@/components/Map";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Services } from "@/components/Services/Services";
 import { StickyContactBar } from "@/components/StickyContactBar";
 import { site } from "@/data/site";
@@ -46,6 +47,7 @@ export default function Home() {
         <MapSection />
       </main>
       <Footer />
+      <MotionProvider />
       <StickyContactBar />
       <script
         type="application/ld+json"

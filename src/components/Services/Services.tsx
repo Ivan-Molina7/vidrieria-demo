@@ -1,13 +1,11 @@
 import { AppWindow } from "lucide-react";
 import { copy, site } from "@/data/site";
-import { Reveal } from "../ui/Reveal";
 import { ServiceBand } from "./ServiceBand";
 import { ServiceCard } from "./ServiceCard";
 
 export function Services() {
   return (
-    <section id="servicios" aria-labelledby="servicios-title" className="pb-[var(--space-section)]">
-      <Reveal>
+    <section id="servicios" aria-labelledby="servicios-title" className="section-y">
         <ServiceBand
           titleId="servicios-title"
           title={copy.bandGlass.title}
@@ -21,7 +19,6 @@ export function Services() {
             ))}
           </ul>
         </div>
-      </Reveal>
     </section>
   );
 }

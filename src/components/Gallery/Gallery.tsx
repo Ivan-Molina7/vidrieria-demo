@@ -2,7 +2,7 @@ import { DoorOpen } from "lucide-react";
 import { copy, site } from "@/data/site";
 import { resolveImage } from "@/lib/unsplash";
 import { Media } from "../ui/Media";
-import { Reveal } from "../ui/Reveal";
+import { ParallaxLayer } from "../ui/ParallaxLayer";
 import { SectionTitle } from "../ui/SectionTitle";
 import { ServiceBand } from "../Services/ServiceBand";
 import { GalleryGrid, type GalleryItem } from "./GalleryGrid";
@@ -30,9 +30,9 @@ export function Gallery() {
 
   return (
     <section id="trabajos" aria-labelledby="galeria-title" className="pb-[var(--space-section)]">
-      <Reveal>
         <div className="on-dark relative isolate overflow-hidden bg-ink py-12 sm:py-16">
-          <div className="absolute inset-0 -z-20">
+          <div className="absolute inset-0 -z-20 overflow-hidden">
+            <ParallaxLayer>
             {/* PROVISORIO: foto de Alex Perz en Unsplash (id ysgELOy_t0c). Ver src/data/site.ts. */}
             <Media
               provisional={site.media.bandaProvisional}
@@ -42,8 +42,12 @@ export function Gallery() {
               placeholderLabel="Foto de aluminio (pendiente)"
               sizes="100vw"
             />
+            </ParallaxLayer>
           </div>
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/70" />
+          <div data-sweep aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[5] overflow-hidden">
+            <div className="sweep-band" />
+          </div>
           <ServiceBand
             titleId="banda-aluminio-title"
             title={copy.bandAluminium.title}
@@ -53,7 +57,7 @@ export function Gallery() {
           />
         </div>
         <div className="container-std mt-10">
-          <div className="text-center [&>span]:mx-auto">
+          <div data-a className="text-center [&>span]:mx-auto">
             <SectionTitle id="galeria-title" bar>
               {copy.galleryTitle}
             </SectionTitle>
@@ -62,7 +66,6 @@ export function Gallery() {
             <GalleryGrid items={items} />
           </div>
         </div>
-      </Reveal>
     </section>
   );
 }

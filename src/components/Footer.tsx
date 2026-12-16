@@ -12,14 +12,14 @@ export function Footer() {
     <footer>
       <div className="bg-glass">
         <div className="container-std grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col items-start gap-5">
+          <div data-a className="flex flex-col items-start gap-5">
             <Logo />
             <Button href={whatsappUrl()} size="sm" icon={<WhatsAppIcon size={18} />}>
               WhatsApp
             </Button>
           </div>
 
-          <nav aria-labelledby="footer-menu">
+          <nav data-a aria-labelledby="footer-menu">
             <h2 id="footer-menu" className={`${heading} !text-[0.8125rem]`}>
               Menú
             </h2>
@@ -34,7 +34,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div data-a>
             <p className={`${heading} !text-[0.8125rem]`}>Servicios</p>
             <ul aria-label="Servicios" className="mt-4 space-y-2">
               {site.services.map((s) => (
@@ -47,7 +47,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div data-a>
             <p className={`${heading} !text-[0.8125rem]`}>Contacto</p>
             <ul aria-label="Contacto" className="mt-4 space-y-2">
               <li>{fullAddress}</li>
