@@ -40,7 +40,7 @@ export function Hero() {
         <div className="sweep-band" />
       </div>
 
-      <div className="container-std pb-6 pt-14 sm:pt-12">
+      <div data-hero-text className="container-std pb-6 pt-14 sm:pt-12">
         <div className="max-w-[34rem]">
           <h1 id="hero-title" className="text-white">
             {copy.h1}

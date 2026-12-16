@@ -6,13 +6,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MOTION } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
+// En móvil, la barra de direcciones cambia el alto de la ventana: no recalcular por eso.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * Orquesta el movimiento del sitio a partir de atributos de datos (no renderiza nada):
  *  - [data-a]            aparece (fade + 16px) al entrar en pantalla, una sola vez, escalonado.
  *  - [data-a="mask"]     imagen con revelado de máscara suave (solo escritorio).
  *  - [data-parallax]     capa de imagen con parallax muy leve (solo escritorio).
- *  - [data-hero-glass]   panel esmerilado del hero que se aclara con el scroll (solo escritorio).
+ *  - [data-hero-glass]   panel esmerilado del hero que se aclara con el scroll (todo el alto del hero;
+ *                        en móvil sin blur). [data-hero-text]: el texto del hero se retrasa levemente.
  *  - [data-sweep]        barrido de luz tenue en secciones oscuras (solo escritorio).
  *
  * El HTML sale visible. Un script en <head> añade la clase `anim` a <html> (si no hay
@@ -92,8 +95,34 @@ export function MotionProvider() {
     );
     targets.forEach((el) => io.observe(el));
 
-    // --- Efectos ligados al scroll (solo escritorio) ---
+    // --- Efectos ligados al scroll ---
     const mm = gsap.matchMedia();
+
+    // Hero (escritorio y móvil): el panel de vidrio se aclara a lo largo de TODO el alto del hero
+    // y el texto se retrasa un poco respecto del fondo. En móvil: sin blur y con menos recorrido.
+    mm.add({ desktop: MOTION.desktopQuery, mobile: "(max-width: 767px)" }, (ctx) => {
+      const desktop = Boolean(ctx.conditions?.desktop);
+      gsap.utils.toArray<HTMLElement>("[data-hero-glass]").forEach((glass) => {
+        const hero = glass.parentElement as HTMLElement;
+        // Desde el primer pixel de scroll hasta que el hero sale por completo de la pantalla.
+        const end = () => `+=${Math.round(hero.offsetTop + hero.offsetHeight)}`;
+        gsap.to(glass, {
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: { trigger: hero, start: 0, end, scrub: true, invalidateOnRefresh: true },
+        });
+        const text = hero.querySelector<HTMLElement>("[data-hero-text]");
+        if (text) {
+          gsap.to(text, {
+            y: () => Math.round(hero.offsetHeight * (desktop ? 0.16 : 0.06)),
+            ease: "none",
+            scrollTrigger: { trigger: hero, start: 0, end, scrub: true, invalidateOnRefresh: true },
+          });
+        }
+      });
+    });
+
+    // Solo escritorio: parallax de fotos de fondo y barrido de luz.
     mm.add(MOTION.desktopQuery, () => {
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((layer) => {
         gsap.fromTo(
@@ -110,22 +139,6 @@ export function MotionProvider() {
             },
           },
         );
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-hero-glass]").forEach((glass) => {
-        const hero = glass.parentElement as HTMLElement;
-        gsap.to(glass, {
-          opacity: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: hero,
-            // Posición absoluta de scroll: empieza al primer movimiento y termina
-            // cuando se recorrió el 70% del alto del hero.
-            start: 0,
-            end: () => `+=${Math.round(hero.offsetHeight * 0.7)}`,
-            scrub: true,
-          },
-        });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-sweep]").forEach((sweep) => {
