@@ -41,39 +41,35 @@ const SLOTS = {
 
 /** IDs elegidos a mano tras revisar los resultados (tienen prioridad sobre la búsqueda). */
 const FIXED = {
-  hero: "36sT8qsdm7U",
-  vidrios: "WCdkNhlrvoI",
-  aluminio: "jMC2Ycq5a-k",
-  mamparas: "ckdoA-tv9uw",
-  cortinas: "G_HbqSNhYzo",
+  // Tercera ronda: tono cálido y humano (personas trabajando, entorno de trabajo real).
+  hero: "UovTD1dG-lA",
+  about: "YbPzTyHycS4",
+  vidrios: "eit0yNwi_AE",
+  aluminio: "1j0NFW5fZUI",
+  mamparas: "nvY2UmZI_Vg",
+  cortinas: "PTa8b3gw4D4",
+  banda: "nrAFl2kORSs",
   formulario: "5OSubEpW9Cg",
-  // Segunda ronda: locales con vidriera y marco de aluminio, más cercanos al rubro.
-  about: "JSybkRgSy0U",
   contacto: "DWz1CeK4za0",
 };
 
 /**
- * Galería: las 6 primeras (baños con mampara y espejos) vienen de la primera ronda y
- * se conservan en el JSON; las 6 últimas (ventanas, puertas, baranda y paredes de vidrio)
- * son de la segunda ronda. Ver src/data/site.ts para los créditos.
+ * Galería (12 fotos, en este orden): 7 de trabajo real (personas, taller, obra) y 5 de
+ * resultados terminados de rondas anteriores. Ver src/data/site.ts para los créditos.
  */
-const GALLERY_FIXED_LAST = [
-  "m2QXm3V7mds",
-  "6x_u-OHg7gw",
-  "WhWyHsj9ULQ",
-  "byNekVgbGj4",
-  "-2Khf-1qoCA",
-  "PyHrr8nZXvs",
-];
-
-/** Galería provisoria (12 fotos; se permite repetir si faltan). */
-const GALLERY_QUERIES = [
-  "glass shower door bathroom",
-  "bathroom mirror wall",
-  "aluminium window home",
-  "sliding glass door",
-  "glass balcony railing",
-  "frameless glass partition",
+const GALLERY_FIXED = [
+  "yTnxF9i7144", // trabajo: vidriero en escalera frente a una ventana en arco
+  "m2QXm3V7mds", // resultado: puerta de aluminio hacia un balcón
+  "WsE66WTJCwE", // trabajo: persona con un marco de ventana antiguo
+  "a5t48en12Ek", // resultado: ducha con mampara
+  "MWti0Vr2A-M", // trabajo: banco de taller con ventana
+  "6x_u-OHg7gw", // resultado: ventana abatible
+  "8_RxHhvMZz0", // trabajo: manos cortando vidrio
+  "7Z2OTozIY_0", // resultado: espejos ovalados
+  "E8fXT092H5o", // trabajo: ventana en obra
+  "byNekVgbGj4", // resultado: baranda de vidrio
+  "9yec6B0CSao", // trabajo: guante sobre borde de vidrio
+  "bXRjLeH7zZE", // trabajo: hombre entre marcos de ventana
 ];
 
 async function api(pathname, params = {}) {
@@ -130,6 +126,8 @@ if (process.argv.includes("--track")) {
     // Marca todas las apariciones de la misma foto.
     for (const [, other] of all) if (other.id === photo.id) other.downloadTracked = true;
     console.log(`descarga registrada: ${slot} (${photo.id})`);
+    // Guarda el avance en cada paso: si la API corta por límite de uso, se retoma después.
+    fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + "\n");
   }
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + "\n");
   process.exit(0);
@@ -151,22 +149,9 @@ for (const [slot, query] of Object.entries(SLOTS)) {
 }
 
 const gallery = [];
-const pool = [];
-// Si ya existe una galería guardada, se conservan sus 6 primeras y se fijan las 6 últimas.
-const keepFirst = (previous.gallery ?? []).slice(0, 6);
-for (const q of GALLERY_QUERIES) {
-  const list = (await search(q, used)).slice(0, 3);
-  for (const p of list) used.add(p.id);
-  pool.push(...list);
-}
-for (let i = 0; i < 12; i++) {
-  if (i < 6 && keepFirst[i]) {
-    gallery.push(keepFirst[i]);
-    console.log(`galeria-${i + 1}: ${keepFirst[i].id} (conservada)`);
-    continue;
-  }
-  const fixedId = GALLERY_FIXED_LAST[i - 6];
-  const pick = fixedId ? await api(`/photos/${fixedId}`) : pool[i % pool.length];
+for (let i = 0; i < GALLERY_FIXED.length; i++) {
+  const pick = await api(`/photos/${GALLERY_FIXED[i]}`);
+  if (!free(pick)) throw new Error(`Foto de galería no libre: ${GALLERY_FIXED[i]}`);
   gallery.push(toRecord(pick));
   console.log(`galeria-${i + 1}: ${pick.id} | ${pick.alt_description} | ${pick.user.name}`);
 }

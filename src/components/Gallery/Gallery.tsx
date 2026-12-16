@@ -31,12 +31,12 @@ export function Gallery() {
         <div className="on-dark relative isolate overflow-hidden bg-ink py-12 sm:py-16">
           <div className="absolute inset-0 -z-20 overflow-hidden">
             <ParallaxLayer>
-            {/* PROVISORIO: foto de Alex Perz en Unsplash (id ysgELOy_t0c). Ver src/data/site.ts. */}
+            {/* PROVISORIO: foto de Dominique Stueben en Unsplash (id nrAFl2kORSs). Ver src/data/site.ts. */}
             <Media
               provisional={site.media.bandaProvisional}
               width={1920}
               src={site.media.banda}
-              alt="Puerta corrediza de vidrio con marco de aluminio"
+              alt="Ventanales con marcos de madera"
               placeholderLabel="Foto de aluminio (pendiente)"
               sizes="100vw"
             />

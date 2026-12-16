@@ -22,27 +22,27 @@ búsqueda si hace falta.
 
 | Espacio | Autor (Unsplash) | Foto |
 |---|---|---|
-| hero (reutiliza galeria-07) | Tsuyoshi Kozu | https://unsplash.com/photos/m2QXm3V7mds |
-| about (reutiliza galeria-02) | Smart Renovations | https://unsplash.com/photos/vkIgPbAIcoE |
-| vidrios (reutiliza galeria-06) | Clay Banks | https://unsplash.com/photos/7Z2OTozIY_0 |
-| aluminio (reutiliza galeria-08) | Emily Wang | https://unsplash.com/photos/6x_u-OHg7gw |
-| mamparas (reutiliza galeria-01) | Lotus Design N Print | https://unsplash.com/photos/Dk_o7KQyGkI |
-| cortinas | engin akyurt | https://unsplash.com/photos/a-close-up-of-a-window-with-white-blinds-G_HbqSNhYzo |
-| banda | Alex Perz | https://unsplash.com/photos/sliding-door-beside-wall-ysgELOy_t0c |
-| contacto | Surinder Singh | https://unsplash.com/photos/exterior-view-of-a-small-shop-with-large-display-windows-DWz1CeK4za0 |
-| formulario | Marija Zaric | https://unsplash.com/photos/a-window-with-a-reflection-of-a-tree-in-it-5OSubEpW9Cg |
-| galeria-01 | Lotus Design N Print | https://unsplash.com/photos/a-bathroom-with-a-large-white-bathtub-next-to-a-walk-in-shower-Dk_o7KQyGkI |
-| galeria-02 | Smart Renovations | https://unsplash.com/photos/a-modern-bathroom-with-shower-and-bathtub-vkIgPbAIcoE |
-| galeria-03 | Suzanne Rushton | https://unsplash.com/photos/a-bathroom-with-a-shower-toilet-and-sink-a5t48en12Ek |
-| galeria-04 | Christian Mackie | https://unsplash.com/photos/white-ceramic-sink-6BJu73-UJpg |
-| galeria-05 | Christian Mackie | https://unsplash.com/photos/a-bathroom-with-two-sinks-and-a-large-mirror-yb9b2wbhxG4 |
-| galeria-06 | Clay Banks | https://unsplash.com/photos/two-wooden-vanities-with-oval-mirrors-and-gold-fixtures-7Z2OTozIY_0 |
-| galeria-07 | Tsuyoshi Kozu | https://unsplash.com/photos/modern-glass-doors-overlooking-trees-and-buildings-m2QXm3V7mds |
-| galeria-08 | Emily Wang | https://unsplash.com/photos/closed-glass-windows-showing-gray-concrete-building-6x_u-OHg7gw |
-| galeria-09 | Wilhelm Gunkel | https://unsplash.com/photos/black-framed-glass-window-on-gray-concrete-wall-WhWyHsj9ULQ |
-| galeria-10 | Jonah Townsley | https://unsplash.com/photos/glass-railing-with-exit-sign-byNekVgbGj4 |
-| galeria-11 | Craig Lovelidge | https://unsplash.com/photos/a-hallway-with-glass-walls-and-a-clock-on-the-wall--2Khf-1qoCA |
-| galeria-12 | Trista Le | https://unsplash.com/photos/modern-black-storefront-with-open-glass-doors-PyHrr8nZXvs |
+| hero | Jimmy Nilsson Masth | https://unsplash.com/photos/UovTD1dG-lA |
+| about | Bob van Aubel | https://unsplash.com/photos/YbPzTyHycS4 |
+| vidrios | Jakub Żerdzicki | https://unsplash.com/photos/eit0yNwi_AE |
+| aluminio | Annie Spratt | https://unsplash.com/photos/1j0NFW5fZUI |
+| mamparas | Sleepline | https://unsplash.com/photos/nvY2UmZI_Vg |
+| cortinas | Raisha Nastiti | https://unsplash.com/photos/PTa8b3gw4D4 |
+| banda | Dominique Stueben | https://unsplash.com/photos/nrAFl2kORSs |
+| contacto | Surinder Singh | https://unsplash.com/photos/DWz1CeK4za0 |
+| formulario | Marija Zaric | https://unsplash.com/photos/5OSubEpW9Cg |
+| galeria-01 | Zack Yeo | https://unsplash.com/photos/yTnxF9i7144 |
+| galeria-02 | Tsuyoshi Kozu | https://unsplash.com/photos/m2QXm3V7mds |
+| galeria-03 | Bob van Aubel | https://unsplash.com/photos/WsE66WTJCwE |
+| galeria-04 | Suzanne Rushton | https://unsplash.com/photos/a5t48en12Ek |
+| galeria-05 | Darin Wicentowich | https://unsplash.com/photos/MWti0Vr2A-M |
+| galeria-06 | Emily Wang | https://unsplash.com/photos/6x_u-OHg7gw |
+| galeria-07 | Jakub Żerdzicki | https://unsplash.com/photos/8_RxHhvMZz0 |
+| galeria-08 | Clay Banks | https://unsplash.com/photos/7Z2OTozIY_0 |
+| galeria-09 | Fabian Kleiser | https://unsplash.com/photos/E8fXT092H5o |
+| galeria-10 | Jonah Townsley | https://unsplash.com/photos/byNekVgbGj4 |
+| galeria-11 | Chandler Cruttenden | https://unsplash.com/photos/9yec6B0CSao |
+| galeria-12 | Random Institute | https://unsplash.com/photos/bXRjLeH7zZE |
 
 ### Cómo reemplazarlas por fotos reales
 
@@ -61,6 +61,23 @@ Si el archivo existe, se usa **en lugar de** la provisoria.
 Cuando todas estén reemplazadas, puede quitar `provisional` y los campos `*Provisional` de
 `src/data/site.ts`, el archivo `src/data/unsplash-photos.json`, el script
 `scripts/fetch-unsplash.mjs` y el host de Unsplash en `next.config.ts`.
+
+## Pendiente de confirmar con el cliente
+
+La **ciudad** (Montevideo) y la **ubicación exacta**. El mapa de la parte baja es un iframe de
+Google Maps por búsqueda de la dirección "Aries 3358, Montevideo, Uruguay" (sin clave de API).
+
+### Fotos provisorias pendientes de reemplazo por fotos reales de Walter
+
+Tercera ronda (tono cálido y humano): hero, "Quiénes somos", los 4 paneles de servicios, la banda
+de "Nuestros trabajos" y las 12 fotos de la galería (7 de trabajo real, 5 de resultados) son
+PROVISORIAS. Reemplazar con: `hero.jpg`, `local.jpg`, `aluminio-banda.jpg`,
+`servicios/{vidrios,aluminio,mamparas,cortinas}.jpg` y `trabajos/trabajo-01.jpg` … `trabajo-12.jpg`.
+Sin logos, marcas ni texto visibles. Nota: el hero (UovTD1dG-lA) muestra un taladro con marca
+apenas visible; al ser provisorio, se cambia con la foto real.
+
+Registro de descargas (regla de Unsplash): `node scripts/fetch-unsplash.mjs --track`. Si la API
+responde 403 por límite de uso, repetir pasados unos minutos (guarda el avance en cada paso).
 
 ## Pendiente de confirmar con el cliente
 

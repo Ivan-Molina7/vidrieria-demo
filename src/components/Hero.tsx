@@ -16,7 +16,7 @@ export function Hero() {
       className="on-dark relative isolate flex min-h-[480px] items-center overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(420px,38vw,560px)] sm:min-h-0"
     >
       {src ? (
-        /* PROVISORIO: foto de Tsuyoshi Kozu en Unsplash (id m2QXm3V7mds, galeria-07), reutilizada.
+        /* PROVISORIO: foto de Jimmy Nilsson Masth en Unsplash (id UovTD1dG-lA).
            Crédito completo en src/data/site.ts y public/images/README.md. */
         <Image
           src={src}

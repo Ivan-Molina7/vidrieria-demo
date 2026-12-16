@@ -18,7 +18,7 @@ export function ServicePanel({ service }: { service: Service }) {
       className="svc-panel on-dark group relative isolate flex min-h-[26rem] overflow-hidden bg-ink"
     >
       <div className="absolute inset-0 -z-20">
-        {/* PROVISORIO: foto de la galería (service.provisional) hasta tener la del cliente.
+        {/* PROVISORIO: foto de Unsplash (service.provisional) hasta tener la del cliente.
             Créditos en src/data/site.ts y public/images/README.md. */}
         <Media
           src={service.image}

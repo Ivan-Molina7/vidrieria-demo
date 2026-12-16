@@ -36,28 +36,27 @@ export interface UnsplashPhoto {
  * exacta (el mapa se busca por dirección "Aries 3358, Montevideo, Uruguay").
  *
  * Créditos (espacio, id de Unsplash, fotógrafo):
- * hero        = galeria-07 (m2QXm3V7mds)  Tsuyoshi Kozu
- * about       = galeria-02 (vkIgPbAIcoE)  Smart Renovations
- * vidrios     = galeria-06 (7Z2OTozIY_0)  Clay Banks
- * aluminio    = galeria-08 (6x_u-OHg7gw)  Emily Wang
- * mamparas    = galeria-01 (Dk_o7KQyGkI)  Lotus Design N Print
- * (las fotos anteriores de hero y about, 36sT8qsdm7U y JSybkRgSy0U, ya no se usan)
- * cortinas    G_HbqSNhYzo  engin akyurt
- * banda       ysgELOy_t0c  Alex Perz
+ * hero        UovTD1dG-lA  Jimmy Nilsson Masth
+ * about       YbPzTyHycS4  Bob van Aubel
+ * vidrios     eit0yNwi_AE  Jakub Żerdzicki
+ * aluminio    1j0NFW5fZUI  Annie Spratt
+ * mamparas    nvY2UmZI_Vg  Sleepline
+ * cortinas    PTa8b3gw4D4  Raisha Nastiti
+ * banda       nrAFl2kORSs  Dominique Stueben
  * contacto    DWz1CeK4za0  Surinder Singh
  * formulario  5OSubEpW9Cg  Marija Zaric
- * galeria-01  Dk_o7KQyGkI  Lotus Design N Print
- * galeria-02  vkIgPbAIcoE  Smart Renovations
- * galeria-03  a5t48en12Ek  Suzanne Rushton
- * galeria-04  6BJu73-UJpg  Christian Mackie
- * galeria-05  yb9b2wbhxG4  Christian Mackie
- * galeria-06  7Z2OTozIY_0  Clay Banks
- * galeria-07  m2QXm3V7mds  Tsuyoshi Kozu
- * galeria-08  6x_u-OHg7gw  Emily Wang
- * galeria-09  WhWyHsj9ULQ  Wilhelm Gunkel
- * galeria-10  byNekVgbGj4  Jonah Townsley
- * galeria-11  -2Khf-1qoCA  Craig Lovelidge
- * galeria-12  PyHrr8nZXvs  Trista Le
+ * galeria-01  yTnxF9i7144  Zack Yeo               (trabajo)
+ * galeria-02  m2QXm3V7mds  Tsuyoshi Kozu          (resultado)
+ * galeria-03  WsE66WTJCwE  Bob van Aubel          (trabajo)
+ * galeria-04  a5t48en12Ek  Suzanne Rushton        (resultado)
+ * galeria-05  MWti0Vr2A-M  Darin Wicentowich      (trabajo)
+ * galeria-06  6x_u-OHg7gw  Emily Wang             (resultado)
+ * galeria-07  8_RxHhvMZz0  Jakub Żerdzicki        (trabajo)
+ * galeria-08  7Z2OTozIY_0  Clay Banks             (resultado)
+ * galeria-09  E8fXT092H5o  Fabian Kleiser         (trabajo)
+ * galeria-10  byNekVgbGj4  Jonah Townsley         (resultado)
+ * galeria-11  9yec6B0CSao  Chandler Cruttenden    (trabajo)
+ * galeria-12  bXRjLeH7zZE  Random Institute       (trabajo)
  * ============================================================
  */
 export const PROVISIONAL_PHOTOS = true;
@@ -67,30 +66,30 @@ type Slot = keyof typeof unsplashData.photos;
 const SUFFIX = " (foto provisoria de Unsplash)";
 
 const altBySlot: Record<Slot, string> = {
-  hero: "Persona con chaleco reflectante trabajando un panel de vidrio en un taller",
-  about: "Frente de un local con vidrieras grandes y marco metálico negro sobre la vereda",
-  vidrios: "Espejo redondo sobre un estante",
-  aluminio: "Ventana con marco de aluminio blanco",
-  mamparas: "Baño con mampara de vidrio en la ducha",
-  cortinas: "Ventana con cortinas plegables blancas",
-  banda: "Puerta corrediza de vidrio junto a una pared",
+  hero: "Vidriero con gorra atornillando una abertura en la fachada de madera de una casa",
+  about: "Persona con gorra y guantes sosteniendo un marco de ventana antiguo en un taller",
+  vidrios: "Manos con guantes negros trabajando un vidrio",
+  aluminio: "Martillo y taladro sobre el marco de una ventana durante una reparación",
+  mamparas: "Mano con destornillador fijando un herraje de vidrio a una pared blanca",
+  cortinas: "Cortinas venecianas de madera con la luz del día",
+  banda: "Persona sentada junto a ventanales con marcos de madera y vista al jardín",
   contacto: "Frente de un comercio pequeño con grandes vidrieras de exhibición",
   formulario: "Ventana de vidrio con el reflejo de un árbol",
 };
 
 const altGallery = [
-  "Baño con bañera blanca y ducha con vidrio",
-  "Baño moderno con ducha y bañera",
-  "Baño con ducha, inodoro y lavatorio",
-  "Lavatorio blanco de cerámica",
-  "Baño con dos lavatorios y un espejo grande",
-  "Dos muebles de baño con espejos ovalados",
+  "Vidriero sobre una escalera trabajando en una ventana en arco de una fachada",
   "Puerta de vidrio con marco metálico oscuro hacia un balcón",
+  "Persona con un marco de ventana antiguo en un taller",
+  "Baño con ducha cerrada con mampara de vidrio",
+  "Banco de taller con herramientas junto a una ventana con luz natural",
   "Ventana de vidrio abatible vista desde adentro",
-  "Ventana de vidrio con marco negro en una pared de hormigón",
+  "Manos con guantes cortando un vidrio",
+  "Dos muebles de baño con espejos ovalados",
+  "Ventana abierta con una obra en construcción afuera",
   "Baranda de vidrio con pasamanos de madera",
-  "Pasillo de oficina con paredes de vidrio",
-  "Frente negro con puertas de vidrio abiertas",
+  "Mano con guante de trabajo sujetando el borde de un vidrio",
+  "Hombre entre marcos de ventana blancos al aire libre",
 ];
 
 function provisional(slot: Slot): UnsplashPhoto {
@@ -184,16 +183,16 @@ export const site: SiteData = {
   phone: { display: "2511 6340", href: "tel:+59825116340", e164: "+59825116340" },
   whatsapp: { display: "094 292 762", number: "59894292762" },
   services: [
-    { id: "vidrios", label: "Vidrios y espejos", topic: "vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisionalGallery[5], position: "25% 50%" },
+    { id: "vidrios", label: "Vidrios y espejos", topic: "vidrios y espejos", description: "Venta y colocación, a la medida que necesite.", image: "/images/servicios/vidrios.jpg", provisional: provisional("vidrios"), position: "50% 50%" },
     {
       id: "aluminio",
       label: "Ventanas y puertas de aluminio",
       topic: "ventanas y puertas de aluminio",
       description: "Trabajamos con aluminio y vidrio, según su medida.",
       image: "/images/servicios/aluminio.jpg",
-      provisional: provisionalGallery[7], position: "55% 50%",
+      provisional: provisional("aluminio"), position: "70% 60%",
     },
-    { id: "mamparas", label: "Mamparas", topic: "mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisionalGallery[0], position: "15% 50%" },
+    { id: "mamparas", label: "Mamparas", topic: "mamparas", description: "Mamparas de vidrio, a medida del espacio.", image: "/images/servicios/mamparas.jpg", provisional: provisional("mamparas"), position: "45% 50%" },
     {
       id: "cortinas",
       label: "Cortinas plegables en PVC",
@@ -213,11 +212,9 @@ export const site: SiteData = {
 
   media: {
     hero: "/images/hero.jpg",
-    // PROVISORIO: reutiliza galeria-07 (Tsuyoshi Kozu, Unsplash 'm2QXm3V7mds'): puerta de aluminio con luz natural.
-    heroProvisional: provisionalGallery[6],
+    heroProvisional: provisional("hero"),
     local: "/images/local.jpg",
-    // PROVISORIO: reutiliza galeria-02 (Smart Renovations, Unsplash 'vkIgPbAIcoE'): mampara de ducha terminada.
-    aboutProvisional: provisionalGallery[1],
+    aboutProvisional: provisional("about"),
     contactProvisional: provisional("contacto"),
     banda: "/images/aluminio-banda.jpg",
     bandaProvisional: provisional("banda"),
