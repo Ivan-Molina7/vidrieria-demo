@@ -34,7 +34,7 @@ export function Hero() {
       ) : (
         <div aria-hidden="true" className="glass-reflection absolute inset-0 -z-20" />
       )}
-      {/* Dos paneles de vidrio a lo ancho (mitad superior e inferior), sin blur. Arriba del todo
+      {/* Solo móvil: dos paneles de vidrio a lo ancho (mitad superior e inferior), sin blur. Arriba del todo
           están abiertos (la foto se ve nítida) y se cierran en vertical con el scroll, antes de que
           el hero salga de la pantalla. Van detrás del texto. MotionProvider los anima. */}
       <div data-hero-pane="top" aria-hidden="true" className="hero-pane hero-pane-top absolute inset-x-0 top-0 -z-[15] h-1/2" />

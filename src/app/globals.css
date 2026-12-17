@@ -239,12 +239,16 @@ a {
   display: none;
 }
 
-[data-motion="on"] [data-hero-pane] {
-  display: block;
-}
-
 @media (min-width: 768px) {
   [data-motion="on"] [data-sweep] {
+    display: block;
+  }
+}
+
+/* Persianas del hero: solo móvil. En escritorio el efecto es el barrido de luz de izquierda a
+   derecha (eje X), sin paneles ni blur. */
+@media (max-width: 767px) {
+  [data-motion="on"] [data-hero-pane] {
     display: block;
   }
 }

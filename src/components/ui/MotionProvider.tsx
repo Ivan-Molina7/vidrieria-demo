@@ -16,7 +16,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  *  - [data-parallax]     capa de imagen con parallax muy leve (solo escritorio; heredado, lo usa el formulario).
  *  - [data-px]           capa de imagen con parallax y escala ligados al scroll (escritorio y móvil al 60 %).
  *  - [data-bar] / [data-drift]  línea de título que se dibuja con el scroll / titulares con deriva leve (escritorio).
- *  - [data-hero-pane]    hero: dos paneles de vidrio (arriba/abajo, sin blur) que se cierran con el scroll.
+ *  - [data-hero-pane]    hero, solo móvil: dos paneles de vidrio (arriba/abajo, sin blur) que se cierran con el scroll.
  *                        [data-hero-text]: el texto del hero se retrasa levemente.
  *  - [data-sweep]        barrido de luz tenue en secciones oscuras (solo escritorio).
  *
@@ -110,7 +110,8 @@ export function MotionProvider() {
         const hero = text.closest("section") as HTMLElement;
         const full = () => `+=${Math.round(hero.offsetTop + hero.offsetHeight)}`;
         const closed = () => `+=${Math.round((hero.offsetTop + hero.offsetHeight) * MOTION.heroCloseAt)}`;
-        hero.querySelectorAll<HTMLElement>("[data-hero-pane]").forEach((pane) => {
+        // Escritorio: sin persianas (el efecto del hero es el barrido de luz, en el eje X).
+        if (!desktop) hero.querySelectorAll<HTMLElement>("[data-hero-pane]").forEach((pane) => {
           const sign = pane.dataset.heroPane === "top" ? -1 : 1;
           gsap.fromTo(
             pane,
