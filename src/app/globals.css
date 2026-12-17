@@ -245,8 +245,31 @@ a {
   }
 }
 
-/* Persianas del hero: solo móvil. En escritorio el efecto es el barrido de luz de izquierda a
-   derecha (eje X), sin paneles ni blur. */
+/* Ventana corrediza del hero (solo escritorio): vidrio claro con marco y un travesaño central, sin
+   blur. MotionProvider la desliza de derecha a izquierda hasta el centro del hero (solo transform). */
+.hero-slide {
+  display: none;
+  background: linear-gradient(105deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.36) 50%, rgb(255 255 255 / 0.16));
+  border-inline: 3px solid rgb(255 255 255 / 0.8);
+  box-shadow: 0 0 48px rgb(255 255 255 / 0.14);
+}
+
+.hero-slide::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 2px;
+  background: rgb(255 255 255 / 0.5);
+}
+
+@media (min-width: 768px) {
+  [data-motion="on"] .hero-slide {
+    display: block;
+  }
+}
+
+/* Persianas del hero: solo móvil. En escritorio el efecto es la ventana corrediza (eje X). */
 @media (max-width: 767px) {
   [data-motion="on"] [data-hero-pane] {
     display: block;
