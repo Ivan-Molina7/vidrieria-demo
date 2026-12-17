@@ -247,7 +247,7 @@ a {
 }
 
 /* Panel esmerilado del hero: el blur es estático; solo se anima su opacidad.
-   En móvil no hay blur (más liviano): solo un velo claro que se desvanece. */
+   Arriba del todo está transparente; se hace visible al alejarse del hero. */
 .hero-glass {
   background-color: rgb(255 255 255 / 0.12);
 }
@@ -260,7 +260,7 @@ a {
   }
 }
 
-/* Móvil: dos paneles de vidrio más grandes y con más blur; MotionProvider los separa con el scroll
+/* Móvil: dos paneles de vidrio más grandes y con más blur; MotionProvider los cierra con el scroll
    (solo transform y opacidad). Sin movimiento permitido no se muestran. */
 .hero-pane {
   display: none;

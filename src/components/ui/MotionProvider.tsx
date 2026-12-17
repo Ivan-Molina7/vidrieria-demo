@@ -16,8 +16,8 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  *  - [data-parallax]     capa de imagen con parallax muy leve (solo escritorio; heredado, lo usa el formulario).
  *  - [data-px]           capa de imagen con parallax y escala ligados al scroll (escritorio y móvil al 60 %).
  *  - [data-bar] / [data-drift]  línea de título que se dibuja con el scroll / titulares con deriva leve (escritorio).
- *  - [data-hero-glass]   panel esmerilado del hero que se aclara con el scroll (solo escritorio).
- *  - [data-hero-pane]    móvil: dos paneles de vidrio (arriba/abajo) que se separan con el scroll.
+ *  - [data-hero-glass]   panel esmerilado del hero que se cierra (aparece) con el scroll (solo escritorio).
+ *  - [data-hero-pane]    móvil: dos paneles de vidrio (arriba/abajo) que se cierran con el scroll.
  *                        [data-hero-text]: el texto del hero se retrasa levemente.
  *  - [data-sweep]        barrido de luz tenue en secciones oscuras (solo escritorio).
  *
@@ -109,18 +109,20 @@ export function MotionProvider() {
         const hero = glass.parentElement as HTMLElement;
         // Desde el primer pixel de scroll hasta que el hero sale por completo de la pantalla.
         const end = () => `+=${Math.round(hero.offsetTop + hero.offsetHeight)}`;
-        gsap.to(glass, {
-          opacity: 0,
+        // Al revés que antes: arriba del todo el hero se ve nítido (sin blur) y el vidrio se va
+        // cerrando a medida que te alejás de él.
+        gsap.fromTo(glass, { opacity: 0 }, {
+          opacity: 1,
           ease: "none",
           scrollTrigger: { trigger: hero, start: 0, end, scrub: true, invalidateOnRefresh: true },
         });
-        // Móvil: dos paneles a lo ancho que se separan en vertical, con recorrido proporcional al alto del hero.
+        // Móvil: dos paneles a lo ancho. Arriba del todo están abiertos (fuera del hero) y se cierran
+        // en vertical con el scroll, con recorrido proporcional al alto del hero.
         if (!desktop) {
           hero.querySelectorAll<HTMLElement>("[data-hero-pane]").forEach((pane) => {
             const sign = pane.dataset.heroPane === "top" ? -1 : 1;
-            gsap.to(pane, {
-              y: () => sign * Math.round(hero.offsetHeight * 0.5),
-              opacity: 0.25,
+            gsap.fromTo(pane, { y: () => sign * Math.round(hero.offsetHeight * 0.5) }, {
+              y: 0,
               ease: "none",
               scrollTrigger: { trigger: hero, start: 0, end, scrub: true, invalidateOnRefresh: true },
             });
