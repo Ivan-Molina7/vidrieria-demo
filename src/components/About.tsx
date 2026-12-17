@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { copy, site } from "@/data/site";
 import { Media } from "./ui/Media";
+import { ParallaxLayer } from "./ui/ParallaxLayer";
 import { SectionTitle } from "./ui/SectionTitle";
 
 /**
@@ -23,6 +24,7 @@ export function About() {
             className="relative aspect-[4/3] w-full overflow-hidden md:col-span-6 md:aspect-[5/6]"
           >
             {/* Foto real en /public/images/nosotros.jpg; si faltara, cae a la provisoria de Unsplash (src/data/site.ts). */}
+            <ParallaxLayer amp={10}>
             <Media
               provisional={site.media.aboutProvisional}
               width={1000}
@@ -32,6 +34,7 @@ export function About() {
               className="object-[20%_40%]"
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
             />
+            </ParallaxLayer>
           </div>
 
           <div className="md:col-span-6">

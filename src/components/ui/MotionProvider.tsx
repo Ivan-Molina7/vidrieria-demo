@@ -122,6 +122,48 @@ export function MotionProvider() {
       });
     });
 
+    // Parallax ligado al scroll (escritorio y móvil; en móvil al 60 % de amplitud), solo transform.
+    // Cada [data-px] es una capa dentro de un contenedor con overflow-hidden.
+    mm.add({ desktop: MOTION.desktopQuery, mobile: "(max-width: 767px)" }, (ctx) => {
+      const desktop = Boolean(ctx.conditions?.desktop);
+      const { scrub, mobileFactor, rows } = MOTION.parallax;
+      const k = desktop ? 1 : mobileFactor;
+
+      // Velocidad por fila de la galería: cuenta las filas por su posición vertical.
+      const rowFactor = (layer: HTMLElement) => {
+        const li = layer.closest("li");
+        const list = li?.parentElement;
+        if (!li || !list) return 1;
+        const tops = Array.from(new Set(Array.from(list.children).map((c) => (c as HTMLElement).offsetTop))).sort(
+          (a, b) => a - b,
+        );
+        return rows[Math.max(0, tops.indexOf(li.offsetTop)) % rows.length];
+      };
+
+      gsap.utils.toArray<HTMLElement>("[data-px]").forEach((layer) => {
+        const box = layer.parentElement;
+        if (!box) return;
+        const amp = Number(layer.dataset.pxAmp) / 100;
+        const travel = () =>
+          Math.round(box.offsetHeight * amp * k * (layer.hasAttribute("data-px-row") ? rowFactor(layer) : 1));
+        gsap.fromTo(
+          layer,
+          { y: () => -travel() },
+          {
+            y: () => travel(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: box,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: desktop ? scrub : true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+    });
+
     // Solo escritorio: parallax de fotos de fondo y barrido de luz.
     mm.add(MOTION.desktopQuery, () => {
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((layer) => {

@@ -12,6 +12,19 @@ export const MOTION = {
   /** Pausa entre elementos que entran juntos, en s. */
   stagger: 0.1,
   /** Bajo este ancho: sin parallax, sin máscaras, solo apariciones simples. */
+  /** Parallax ligado al scroll (ParallaxLayer con `amp`). */
+  parallax: {
+    /** Suavizado del scrub, en s. */
+    scrub: 0.8,
+    /** En móvil la amplitud es este factor de la de escritorio. */
+    mobileFactor: 0.6,
+    /** Escala de entrada de las imágenes (ligada al scroll): de este valor a 1. */
+    scaleFrom: 1.06,
+    /** Galería: factor de velocidad por fila (se repite cada 3 filas; ≤ 1 para no destapar bordes). */
+    rows: [0.65, 0.85, 1],
+    /** Titulares: desplazamiento respecto del fondo, ± px (solo escritorio). */
+    drift: 3.5,
+  },
   desktopQuery: "(min-width: 768px)",
   reducedQuery: "(prefers-reduced-motion: reduce)",
 } as const;

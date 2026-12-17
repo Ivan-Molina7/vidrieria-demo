@@ -30,7 +30,7 @@ export function Gallery() {
     <section id="trabajos" aria-labelledby="galeria-title" className="pb-[var(--space-section)]">
         <div className="on-dark relative isolate overflow-hidden bg-ink py-12 sm:py-16">
           <div className="absolute inset-0 -z-20 overflow-hidden">
-            <ParallaxLayer>
+            <ParallaxLayer amp={12.5} scale={false}>
             {/* PROVISORIO: foto de Dominique Stueben en Unsplash (id nrAFl2kORSs). Ver src/data/site.ts. */}
             <Media
               provisional={site.media.bandaProvisional}

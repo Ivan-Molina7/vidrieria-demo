@@ -2,6 +2,7 @@ import type { Service } from "@/data/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "../ui/Button";
 import { Media } from "../ui/Media";
+import { ParallaxLayer } from "../ui/ParallaxLayer";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 /**
@@ -20,6 +21,7 @@ export function ServicePanel({ service }: { service: Service }) {
       <div className="absolute inset-0 -z-20">
         {/* PROVISORIO: foto de Unsplash (service.provisional) hasta tener la del cliente.
             Créditos en src/data/site.ts y public/images/README.md. */}
+        <ParallaxLayer amp={10}>
         <Media
           src={service.image}
           alt={service.label}
@@ -30,6 +32,7 @@ export function ServicePanel({ service }: { service: Service }) {
           position={service.position}
           className="zoom-img"
         />
+        </ParallaxLayer>
       </div>
       <span aria-hidden="true" className="shine -z-10" />
       {/* Degradado cálido solo en la parte baja, donde va el texto. */}

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { MOTION } from "@/lib/motion";
 import { X } from "lucide-react";
 import { ImagePlaceholder } from "../ui/ImagePlaceholder";
+import { ParallaxLayer } from "../ui/ParallaxLayer";
 
 export interface GalleryItem {
   /** Ruta de la foto real, o undefined si todavía es un placeholder. */
@@ -85,13 +86,16 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 aria-label={`Ampliar: ${item.alt}`}
                 className="focus-inset group absolute inset-0 block h-full w-full cursor-zoom-in"
               >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                  className="zoom-img object-cover"
-                />
+                {/* Sin escala de entrada: la foto en foco ya hace su zoom lento. */}
+                <ParallaxLayer amp={10} scale={false} row>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                    className="zoom-img object-cover"
+                  />
+                </ParallaxLayer>
                 <span aria-hidden="true" className="shine" />
               </button>
             ) : (
