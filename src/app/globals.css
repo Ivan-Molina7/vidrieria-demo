@@ -246,12 +246,13 @@ a {
 }
 
 /* Ventana corrediza del hero (solo escritorio): vidrio claro con marco y un travesaño central, sin
-   blur. MotionProvider la desliza de derecha a izquierda hasta el centro del hero (solo transform). */
+   blur. MotionProvider la desliza de derecha a izquierda hasta ocupar la mitad derecha del hero
+   (solo transform, con scrub suave). */
 .hero-slide {
   display: none;
   background: linear-gradient(105deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.36) 50%, rgb(255 255 255 / 0.16));
   border-inline: 3px solid rgb(255 255 255 / 0.8);
-  box-shadow: 0 0 48px rgb(255 255 255 / 0.14);
+  will-change: transform;
 }
 
 .hero-slide::after {

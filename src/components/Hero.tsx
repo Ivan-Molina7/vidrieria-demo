@@ -42,7 +42,7 @@ export function Hero() {
       {/* Degradado solo del lado del texto (abajo en móvil); el resto de la foto queda con su color. */}
       <div aria-hidden="true" className="scrim-hero absolute inset-y-0 left-0 -z-10 w-full sm:w-[min(100%,64rem)]" />
       {/* Solo escritorio: ventana corrediza de vidrio (sin blur). Arriba del todo está fuera del hero,
-          a la derecha; con el scroll se desliza de derecha a izquierda hasta el centro. */}
+          a la derecha; con el scroll se desliza de derecha a izquierda y queda ocupando la mitad derecha. */}
       <div data-hero-slide aria-hidden="true" className="hero-slide absolute inset-y-0 right-0 -z-[15] w-1/2" />
 
       <div data-hero-text className="container-std pb-10 pt-14 sm:py-12">

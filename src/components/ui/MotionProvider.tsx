@@ -16,8 +16,8 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  *  - [data-parallax]     capa de imagen con parallax muy leve (solo escritorio; heredado, lo usa el formulario).
  *  - [data-px]           capa de imagen con parallax y escala ligados al scroll (escritorio y móvil al 60 %).
  *  - [data-bar] / [data-drift]  línea de título que se dibuja con el scroll / titulares con deriva leve (escritorio).
- *  - [data-hero-slide]   hero, solo escritorio: ventana corrediza de vidrio que va de derecha a izquierda
- *                        hasta el centro con el scroll (cierra al 60 % del hero).
+ *  - [data-hero-slide]   hero, solo escritorio: ventana corrediza de vidrio que entra de derecha a izquierda
+ *                        y queda ocupando la mitad derecha del hero (termina al 60 % del hero).
  *  - [data-hero-pane]    hero, solo móvil: dos paneles de vidrio (arriba/abajo, sin blur) que se cierran con el scroll.
  *                        [data-hero-text]: el texto del hero se retrasa levemente.
  *  - [data-sweep]        barrido de luz tenue en secciones oscuras (solo escritorio).
@@ -112,16 +112,23 @@ export function MotionProvider() {
         const hero = text.closest("section") as HTMLElement;
         const full = () => `+=${Math.round(hero.offsetTop + hero.offsetHeight)}`;
         const closed = () => `+=${Math.round((hero.offsetTop + hero.offsetHeight) * MOTION.heroCloseAt)}`;
-        // Escritorio: sin persianas; una ventana corrediza que va de derecha a izquierda hasta el centro.
+        // Escritorio: sin persianas; una ventana corrediza que entra de derecha a izquierda y termina
+        // ocupando la mitad derecha del hero (pegada al borde, sin hueco a la derecha).
         const slide = hero.querySelector<HTMLElement>("[data-hero-slide]");
         if (desktop && slide) {
           gsap.fromTo(
             slide,
             { x: () => Math.round(hero.offsetWidth * 0.5) },
             {
-              x: () => -Math.round(hero.offsetWidth * 0.25),
+              x: 0,
               ease: "none",
-              scrollTrigger: { trigger: hero, start: 0, end: closed, scrub: true, invalidateOnRefresh: true },
+              scrollTrigger: {
+                trigger: hero,
+                start: 0,
+                end: closed,
+                scrub: MOTION.parallax.scrub,
+                invalidateOnRefresh: true,
+              },
             },
           );
         }
