@@ -235,11 +235,13 @@ export const fullAddress = `${site.address}, ${site.neighborhood}, ${site.city}`
 export const mapsQuery = `${fullAddress}, ${site.country}`;
 
 /**
- * Mapa embebido de Google Maps por búsqueda de dirección (sin clave de API).
- * PENDIENTE DE CONFIRMAR CON EL CLIENTE: ciudad y ubicación exacta.
+ * Coordenadas de Aries 3358, Punta de Rieles (nodo OpenStreetMap 944493124).
+ * PENDIENTE DE CONFIRMAR CON EL CLIENTE: la ubicación exacta.
  */
-export const mapEmbedQuery = `${site.address}, ${site.city}, ${site.country}`;
-export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapEmbedQuery)}&output=embed`;
+export const mapCoords = { lat: -34.8250873, lon: -56.101036 };
+
+/** Mapa embebido de Google Maps por coordenadas (sin clave de API). */
+export const mapEmbedUrl = `https://www.google.com/maps?q=${mapCoords.lat},${mapCoords.lon}&z=17&hl=es&output=embed`;
 
 export const mapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   mapsQuery,

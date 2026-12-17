@@ -1,10 +1,9 @@
 import { MapPin } from "lucide-react";
-import { fullAddress, mapEmbedQuery, mapEmbedUrl, mapsDirectionsUrl, site } from "@/data/site";
+import { fullAddress, mapEmbedUrl, mapsDirectionsUrl, site } from "@/data/site";
 import { Button } from "./ui/Button";
 
 /**
- * Mapa de Google Maps embebido por búsqueda de dirección (sin clave de API).
- * Búsqueda: "Aries 3358, Montevideo, Uruguay" (ver `mapEmbedQuery` en site.ts).
+ * Mapa de Google Maps embebido por coordenadas (coordenadas en `mapCoords`, site.ts).
  * PENDIENTE DE CONFIRMAR CON EL CLIENTE: la ciudad y la ubicación exacta.
  *
  * Tarjeta con la dirección + botón "Cómo llegar", fijos en la esquina inferior
@@ -14,14 +13,13 @@ import { Button } from "./ui/Button";
  */
 export function MapSection() {
   return (
-    <section id="mapa" aria-label="Ubicación" className="relative h-[300px] bg-glass sm:h-[320px]">
+    <section id="mapa" aria-label="Ubicación" className="relative h-[300px] w-full overflow-hidden bg-glass sm:h-[320px]">
       <iframe
-        title={`Mapa de ${site.name}: ${mapEmbedQuery}`}
+        title={`Mapa de ${site.name}: ${fullAddress}`}
         src={mapEmbedUrl}
-        loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
-        className="h-full w-full border-0"
+        className="absolute inset-0 block h-full w-full border-0"
       />
       <div className="container-std pointer-events-none absolute inset-x-0 bottom-10">
        <div className="flex max-w-[calc(100%-4.5rem)] flex-col items-start gap-2 sm:max-w-none sm:flex-row sm:items-stretch sm:gap-3">
