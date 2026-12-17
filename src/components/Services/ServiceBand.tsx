@@ -23,7 +23,7 @@ export function ServiceBand({ titleId, title, text, icon, as = "h2", light = fal
           </span>
         )}
         <div>
-          <SectionTitle id={titleId} as={as} light={light}>
+          <SectionTitle id={titleId} as={as} light={light} drift>
             {title}
           </SectionTitle>
           <p className={`mt-2 max-w-[60ch] text-base ${light ? "text-white" : ""}`}>{text}</p>

@@ -38,7 +38,7 @@
   --scrim: #1a1511;
 
   /* Sombras de la barra superior y de la barra fija móvil (petrol al 35%) */
-  --shadow-header: 0 6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
+  --shadow-header: 0 10px 22px -10px color-mix(in srgb, var(--petrol) 55%, transparent);
   --shadow-sticky: 0 -6px 16px -10px color-mix(in srgb, var(--petrol) 35%, transparent);
 
   --shadow-soft: 0 1px 2px rgba(14, 79, 99, 0.08), 0 8px 24px -12px rgba(14, 79, 99, 0.25);

@@ -57,7 +57,9 @@ export function Header() {
       }`}
     >
       <div className="container-std flex h-full items-center justify-between gap-4">
-        <a href="#inicio" aria-label={`${site.name}, ir al inicio`} className="interactive no-underline hover:opacity-80">
+        <a href="#inicio" aria-label={`${site.name}, ir al inicio`} className={`interactive origin-left no-underline transition-[scale,opacity] duration-[var(--duration-micro)] hover:opacity-80 ${
+            scrolled ? "scale-[0.92]" : ""
+          }`}>
           <Logo />
         </a>
 

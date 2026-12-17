@@ -126,7 +126,7 @@ export function MotionProvider() {
     // Cada [data-px] es una capa dentro de un contenedor con overflow-hidden.
     mm.add({ desktop: MOTION.desktopQuery, mobile: "(max-width: 767px)" }, (ctx) => {
       const desktop = Boolean(ctx.conditions?.desktop);
-      const { scrub, mobileFactor, rows } = MOTION.parallax;
+      const { scrub, mobileFactor, scaleFrom, rows } = MOTION.parallax;
       const k = desktop ? 1 : mobileFactor;
 
       // Velocidad por fila de la galería: cuenta las filas por su posición vertical.
@@ -161,11 +161,55 @@ export function MotionProvider() {
             },
           },
         );
+
+        // Escala de entrada ligada al scroll: 1.06 → 1 mientras la imagen sube hasta el tercio superior.
+        if (layer.hasAttribute("data-px-scale")) {
+          gsap.fromTo(
+            layer,
+            { scale: scaleFrom },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: { trigger: box, start: "top bottom", end: "top 30%", scrub: desktop ? scrub : true },
+            },
+          );
+        }
       });
     });
 
-    // Solo escritorio: parallax de fotos de fondo y barrido de luz.
+    // Línea bajo el título: se dibuja con el scroll (0 → 100 % de su ancho). Escritorio y móvil.
+    gsap.utils.toArray<HTMLElement>("[data-bar]").forEach((bar) => {
+      gsap.fromTo(
+        bar,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { trigger: bar, start: "top 92%", end: "top 62%", scrub: MOTION.parallax.scrub },
+        },
+      );
+    });
+
+    // Solo escritorio: titulares con un desplazamiento mínimo respecto del fondo, y barrido de luz.
     mm.add(MOTION.desktopQuery, () => {
+      gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((title) => {
+        const d = MOTION.parallax.drift;
+        gsap.fromTo(
+          title,
+          { y: d },
+          {
+            y: -d,
+            ease: "none",
+            scrollTrigger: {
+              trigger: title.closest("section") ?? title,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: MOTION.parallax.scrub,
+            },
+          },
+        );
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((layer) => {
         gsap.fromTo(
           layer,

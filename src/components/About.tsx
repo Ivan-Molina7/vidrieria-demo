@@ -43,6 +43,8 @@ export function About() {
               <SectionTitle
                 id="about-title"
                 bar
+                drawBar
+                drift
                 className="mt-2 !text-[clamp(2.25rem,4.2vw,3.5rem)] !leading-[1.05]"
               >
                 Quiénes somos
