@@ -34,11 +34,9 @@ export function Hero() {
       ) : (
         <div aria-hidden="true" className="glass-reflection absolute inset-0 -z-20" />
       )}
-      {/* Panel de vidrio esmerilado: blur estático; MotionProvider solo anima su opacidad
-          (borroso → nítido con el scroll). Solo escritorio y con movimiento permitido. */}
-      <div data-hero-glass aria-hidden="true" className="hero-glass absolute inset-0 -z-[15]" />
-      {/* Móvil: dos paneles de vidrio a lo ancho (mitad superior e inferior) que se separan en
-          vertical con el scroll, proporcional al alto del hero. Van detrás del texto. */}
+      {/* Dos paneles de vidrio a lo ancho (mitad superior e inferior), sin blur. Arriba del todo
+          están abiertos (la foto se ve nítida) y se cierran en vertical con el scroll, antes de que
+          el hero salga de la pantalla. Van detrás del texto. MotionProvider los anima. */}
       <div data-hero-pane="top" aria-hidden="true" className="hero-pane hero-pane-top absolute inset-x-0 top-0 -z-[15] h-1/2" />
       <div data-hero-pane="bottom" aria-hidden="true" className="hero-pane hero-pane-bottom absolute inset-x-0 bottom-0 -z-[15] h-1/2" />
       {/* Degradado solo del lado del texto (abajo en móvil); el resto de la foto queda con su color. */}

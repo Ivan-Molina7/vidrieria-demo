@@ -25,6 +25,8 @@ export const MOTION = {
     /** Titulares: desplazamiento respecto del fondo, ± px (solo escritorio). */
     drift: 3.5,
   },
+  /** Hero: los paneles de vidrio terminan de cerrarse cuando se fue esta fracción del hero. */
+  heroCloseAt: 0.6,
   desktopQuery: "(min-width: 768px)",
   reducedQuery: "(prefers-reduced-motion: reduce)",
 } as const;
