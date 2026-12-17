@@ -158,7 +158,7 @@ export function MotionProvider() {
       gsap.utils.toArray<HTMLElement>("[data-px]").forEach((layer) => {
         const box = layer.parentElement;
         if (!box) return;
-        const amp = Number(layer.dataset.pxAmp) / 100;
+        const amp = Number(desktop && layer.dataset.pxAmpDesktop ? layer.dataset.pxAmpDesktop : layer.dataset.pxAmp) / 100;
         const travel = () =>
           Math.round(box.offsetHeight * amp * k * (layer.hasAttribute("data-px-row") ? rowFactor(layer) : 1));
         gsap.fromTo(

@@ -24,7 +24,7 @@ export function About() {
             className="relative aspect-[4/3] w-full overflow-hidden md:col-span-6 md:aspect-[5/6]"
           >
             {/* Foto real en /public/images/nosotros.jpg; si faltara, cae a la provisoria de Unsplash (src/data/site.ts). */}
-            <ParallaxLayer amp={10}>
+            <ParallaxLayer amp={7} ampDesktop={4} scale={false}>
             <Media
               provisional={site.media.aboutProvisional}
               width={1000}
