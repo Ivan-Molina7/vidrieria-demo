@@ -237,18 +237,11 @@ a {
   display: none;
 }
 
-.anim [data-hero-glass] {
-  display: none;
-}
-
+/* Se muestran recién cuando MotionProvider ya las posicionó (data-motion="on"), no cuando el
+   script del <head> pone `anim`: así no parpadean en su estado inicial al refrescar con scroll. */
 @media (min-width: 768px) {
-  .anim [data-hero-glass] {
-    display: block;
-  }
-}
-
-@media (min-width: 768px) {
-  .anim [data-sweep] {
+  [data-motion="on"] [data-hero-glass],
+  [data-motion="on"] [data-sweep] {
     display: block;
   }
 }
@@ -285,7 +278,7 @@ a {
 }
 
 @media (max-width: 767px) {
-  .anim .hero-pane {
+  [data-motion="on"] .hero-pane {
     display: block;
   }
 }
