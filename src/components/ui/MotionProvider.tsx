@@ -13,9 +13,12 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  * Orquesta el movimiento del sitio a partir de atributos de datos (no renderiza nada):
  *  - [data-a]            aparece (fade + 16px) al entrar en pantalla, una sola vez, escalonado.
  *  - [data-a="mask"]     imagen con revelado de máscara suave (solo escritorio).
- *  - [data-parallax]     capa de imagen con parallax muy leve (solo escritorio).
- *  - [data-hero-glass]   panel esmerilado del hero que se aclara con el scroll (todo el alto del hero;
- *                        en móvil sin blur). [data-hero-text]: el texto del hero se retrasa levemente.
+ *  - [data-parallax]     capa de imagen con parallax muy leve (solo escritorio; heredado, lo usa el formulario).
+ *  - [data-px]           capa de imagen con parallax y escala ligados al scroll (escritorio y móvil al 60 %).
+ *  - [data-bar] / [data-drift]  línea de título que se dibuja con el scroll / titulares con deriva leve (escritorio).
+ *  - [data-hero-glass]   panel esmerilado del hero que se aclara con el scroll (solo escritorio).
+ *  - [data-hero-pane]    móvil: dos paneles de vidrio (arriba/abajo) que se separan con el scroll.
+ *                        [data-hero-text]: el texto del hero se retrasa levemente.
  *  - [data-sweep]        barrido de luz tenue en secciones oscuras (solo escritorio).
  *
  * El HTML sale visible. Un script en <head> añade la clase `anim` a <html> (si no hay
@@ -111,6 +114,18 @@ export function MotionProvider() {
           ease: "none",
           scrollTrigger: { trigger: hero, start: 0, end, scrub: true, invalidateOnRefresh: true },
         });
+        // Móvil: dos paneles a lo ancho que se separan en vertical, con recorrido proporcional al alto del hero.
+        if (!desktop) {
+          hero.querySelectorAll<HTMLElement>("[data-hero-pane]").forEach((pane) => {
+            const sign = pane.dataset.heroPane === "top" ? -1 : 1;
+            gsap.to(pane, {
+              y: () => sign * Math.round(hero.offsetHeight * 0.5),
+              opacity: 0.25,
+              ease: "none",
+              scrollTrigger: { trigger: hero, start: 0, end, scrub: true, invalidateOnRefresh: true },
+            });
+          });
+        }
         const text = hero.querySelector<HTMLElement>("[data-hero-text]");
         if (text) {
           gsap.to(text, {

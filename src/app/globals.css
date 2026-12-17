@@ -238,7 +238,13 @@ a {
 }
 
 .anim [data-hero-glass] {
-  display: block;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .anim [data-hero-glass] {
+    display: block;
+  }
 }
 
 @media (min-width: 768px) {
@@ -258,6 +264,29 @@ a {
     background-color: rgb(255 255 255 / 0.1);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
+  }
+}
+
+/* Móvil: dos paneles de vidrio más grandes y con más blur; MotionProvider los separa con el scroll
+   (solo transform y opacidad). Sin movimiento permitido no se muestran. */
+.hero-pane {
+  display: none;
+  background-color: rgb(255 255 255 / 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero-pane-top {
+  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.hero-pane-bottom {
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+}
+
+@media (max-width: 767px) {
+  .anim .hero-pane {
+    display: block;
   }
 }
 
