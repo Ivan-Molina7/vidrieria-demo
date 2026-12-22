@@ -453,6 +453,37 @@ a {
 }
 
 
+/* Preguntas frecuentes: la respuesta se despliega con una transición de alto (mismos tokens de
+   movimiento). Mejora progresiva: sin soporte de ::details-content simplemente se abre al instante. */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--duration-short) var(--ease-motion),
+    content-visibility var(--duration-short) var(--ease-motion) allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+/* Ícono "+" de cada pregunta: gira 45° (queda como ×) y cambia de color en sintonía con el despliegue
+   de la respuesta. `rotate` no está en .transition-micro, por eso va con su propia transición. */
+.faq-icon {
+  transition-property: rotate, background-color, color;
+  transition-duration: var(--duration-short);
+  transition-timing-function: var(--ease-motion);
+  will-change: rotate;
+}
+
+.faq-num {
+  transition: color var(--duration-short) var(--ease-motion);
+}
+
 /* Mensajes de error del formulario: entrada con fade. */
 @keyframes fade-in {
   from {
@@ -538,6 +569,11 @@ a {
 
   .lift:hover {
     translate: none;
+  }
+
+  /* Preguntas frecuentes: se abren sin animar. */
+  .faq-item::details-content {
+    transition: none !important;
   }
 
   /* Paneles de servicios: se expanden sin animar. */

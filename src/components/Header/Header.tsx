@@ -15,6 +15,7 @@ const sectionToNav: Record<string, string> = {
   nosotros: "nosotros",
   servicios: "servicios",
   trabajos: "servicios",
+  preguntas: "servicios",
   contacto: "contacto",
   formulario: "contacto",
   mapa: "contacto",

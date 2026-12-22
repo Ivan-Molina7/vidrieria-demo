@@ -1,6 +1,7 @@
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { ContactFormSection } from "@/components/ContactFormSection";
+import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery/Gallery";
 import { Header } from "@/components/Header/Header";
@@ -42,6 +43,7 @@ export default function Home() {
         <About />
         <Services />
         <Gallery />
+        <Faq />
         <Contact />
         <ContactFormSection />
         <MapSection />
