@@ -277,10 +277,25 @@ export function MotionProvider() {
       });
     });
 
+    // Los acordeones (FAQ) cambian el alto de la página al abrirse: se recalculan los ScrollTrigger
+    // cuando termina la transición, para que las secciones de abajo no queden con medidas viejas.
+    let toggleTimer = 0;
+    const onToggle = (e: Event) => {
+      if (!(e.target as HTMLElement).matches?.("details")) return;
+      window.clearTimeout(toggleTimer);
+      toggleTimer = window.setTimeout(
+        () => ScrollTrigger.refresh(),
+        MOTION.duration.short * 1000 + 60,
+      );
+    };
+    document.addEventListener("toggle", onToggle, true);
+
     const failsafe = window.setTimeout(() => ScrollTrigger.refresh(), 800);
 
     return () => {
       window.clearTimeout(failsafe);
+      window.clearTimeout(toggleTimer);
+      document.removeEventListener("toggle", onToggle, true);
       io.disconnect();
       mm.revert();
     };
