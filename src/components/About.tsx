@@ -1,8 +1,15 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin, Ruler, UserRound } from "lucide-react";
 import { copy, site } from "@/data/site";
+import { Button } from "./ui/Button";
 import { Media } from "./ui/Media";
 import { ParallaxLayer } from "./ui/ParallaxLayer";
 import { SectionTitle } from "./ui/SectionTitle";
+
+/** Rasgos del negocio que ya figuran en el texto de "Quiénes somos" (sin datos nuevos). */
+const traits = [
+  { icon: Ruler, title: "A medida", text: "Cada trabajo" },
+  { icon: UserRound, title: "Trato directo", text: `con ${site.owner}` },
+] as const;
 
 /**
  * Sección dividida: banda de borde a borde (vidrio pálido) con el contenido dentro
@@ -35,6 +42,10 @@ export function About() {
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
             />
             </ParallaxLayer>
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-[var(--radius)] border border-white/30 bg-ink/65 px-3 py-2 text-sm font-medium text-white md:backdrop-blur-sm">
+              <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />
+              {site.neighborhood}, {site.city}
+            </span>
           </div>
 
           <div className="md:col-span-6">
@@ -54,15 +65,32 @@ export function About() {
               {copy.about}
             </p>
 
-            <p data-a className="mt-6">
-              <a
-                href="#contacto"
-                className="link inline-flex min-h-11 items-center gap-2 font-display text-lg font-semibold text-petrol"
-              >
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {traits.map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title}
+                  data-a
+                  className="flex min-h-12 items-center gap-3 rounded-[var(--radius)] border border-glass-border bg-white px-4 py-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius)] bg-petrol text-white"
+                  >
+                    <Icon size={18} strokeWidth={1.75} />
+                  </span>
+                  <span className="flex flex-col leading-tight">
+                    <span className="font-display text-base font-bold text-ink">{title}</span>
+                    <span className="text-sm text-muted">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div data-a className="mt-8">
+              <Button href="#contacto" icon={<ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />} className="flex-row-reverse">
                 {copy.aboutLink}
-                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
-              </a>
-            </p>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
