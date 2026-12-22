@@ -29,7 +29,7 @@ const iconProps = { size: 22, strokeWidth: 1.75 } as const;
  */
 export function Contact() {
   return (
-    <section id="contacto" aria-labelledby="contact-title" className="pb-[var(--space-section)]">
+    <section id="contacto" aria-labelledby="contact-title" className="section-y">
       <div className="container-std">
           <div className="grid shadow-soft md:grid-cols-12">
             <div data-a="mask" className="relative min-h-[300px] md:order-first md:col-span-7 md:min-h-[460px]">
