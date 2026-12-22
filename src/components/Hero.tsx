@@ -1,10 +1,36 @@
 import Image from "next/image";
-import { Phone } from "lucide-react";
-import { copy, site } from "@/data/site";
+import { ClipboardCheck, Clock, Phone, Truck } from "lucide-react";
+import { copy, heroStats, site, type HeroStat } from "@/data/site";
 import { resolveImage } from "@/lib/unsplash";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "./ui/Button";
 import { WhatsAppIcon } from "./ui/WhatsAppIcon";
+
+const statIcons = { domicilio: Truck, horario: Clock, presupuesto: ClipboardCheck } as const;
+
+/**
+ * Tarjeta de vidrio translúcido, deliberadamente discreta para no competir con el h1 y los botones:
+ * ícono pequeño en un cuadro de acento, texto chico y fondo más transparente. Móvil: 3 columnas
+ * compactas (ícono arriba) y sin backdrop-filter; desde 640px ícono a la izquierda y desde 768px
+ * blur leve. Solo microinteracción de color/borde (sin movimiento).
+ */
+function HeroStatTile({ stat }: { stat: HeroStat }) {
+  const Icon = statIcons[stat.icon];
+  return (
+    <div className="glass-reflection relative flex w-full flex-col items-start gap-2 overflow-hidden rounded-[var(--radius)] border border-white/20 border-t-accent-light/80 bg-ink/55 p-2.5 text-left text-white interactive hover:border-white/40 hover:bg-ink/70 sm:flex-row sm:items-center sm:gap-3 sm:px-3 sm:py-2.5 md:backdrop-blur-sm">
+      <span
+        aria-hidden="true"
+        className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent-light text-ink"
+      >
+        <Icon size={18} strokeWidth={1.75} />
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="font-display text-sm font-bold leading-tight sm:text-base">{stat.value}</span>
+        <span className="mt-0.5 text-xs leading-snug text-white/85">{stat.label}</span>
+      </span>
+    </div>
+  );
+}
 
 export function Hero() {
   // PROVISORIO: si no hay foto real en /public/images/hero.jpg, se usa la de Unsplash.
@@ -14,7 +40,7 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="on-dark relative isolate flex min-h-[540px] items-end overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:h-[clamp(500px,46vw,660px)] sm:min-h-0 sm:items-center"
+      className="on-dark relative isolate flex min-h-[540px] items-end overflow-hidden bg-[linear-gradient(120deg,var(--petrol)_0%,var(--petrol-deep)_60%,var(--ink)_100%)] sm:min-h-[clamp(500px,46vw,660px)] sm:items-center"
     >
       {src ? (
         /* Foto real en /public/images/hero.jpg; si faltara, cae a la provisoria de Unsplash
@@ -74,6 +100,19 @@ export function Hero() {
             </Button>
           </div>
         </div>
+
+        {heroStats.length > 0 && (
+          <ul
+            aria-label="Datos del negocio"
+            className="mt-6 grid max-w-[40rem] grid-cols-3 gap-2 sm:mt-8 sm:gap-3"
+          >
+            {heroStats.map((stat) => (
+              <li key={stat.label} data-a className="flex">
+                <HeroStatTile stat={stat} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

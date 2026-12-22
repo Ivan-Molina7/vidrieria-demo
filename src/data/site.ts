@@ -104,6 +104,29 @@ const provisionalGallery: UnsplashPhoto[] = unsplashData.gallery.map((p, i) => (
   alt: altGallery[i] + SUFFIX,
 }));
 
+export interface HeroStat {
+  /** Ícono de la tarjeta (se resuelve en Hero.tsx). */
+  icon: "domicilio" | "horario" | "presupuesto";
+  /** Dato destacado (grande). */
+  value: string;
+  /** Línea de apoyo (pequeña). */
+  label: string;
+  /** true = dato que figura en los datos del negocio; false = PROVISORIO. */
+  confirmed: boolean;
+  /** Si existe, el indicador es un enlace (se abre en pestaña nueva). */
+  href?: string;
+}
+
+export interface Faq {
+  question: string;
+  /** Respuesta corta (2 a 3 líneas). No repetir teléfono, dirección ni horarios: viven en Contacto. */
+  answer: string;
+  /** true = respaldado por los datos del negocio; false = PROVISORIO (pendiente de confirmar con el dueño). */
+  confirmed: boolean;
+  /** Enlace interno opcional al final de la respuesta. */
+  link?: { label: string; href: string };
+}
+
 export type ServiceId = "vidrios" | "aluminio" | "mamparas" | "cortinas";
 
 export interface Service {
@@ -228,6 +251,69 @@ export const site: SiteData = {
   },
 };
 
+/**
+ * Indicadores del hero (máximo 3 para que entren en una fila). Hoy son PROVISORIOS (inventados
+ * para la maqueta): reemplazar o quitar los que el dueño no confirme.
+ */
+export const heroStats: HeroStat[] = [
+  // PROVISORIO: dato inventado a pedido para la maqueta; confirmar con el dueño antes de publicar.
+  { icon: "domicilio", value: "A domicilio", label: "soluciones en su casa", confirmed: false },
+  // PROVISORIO: horario inventado a pedido; confirmar con el dueño antes de publicar.
+  { icon: "horario", value: "Lun a Sáb", label: "de 8 a 18 hs", confirmed: false },
+  // PROVISORIO: dato inventado a pedido; confirmar con el dueño antes de publicar.
+  { icon: "presupuesto", value: "Presupuesto", label: "sin compromiso", confirmed: false },
+];
+
+/**
+ * Preguntas frecuentes (en este orden). Las `confirmed: false` llevan PROVISORIO y quedan
+ * pendientes de confirmar con el dueño. Sin teléfono, dirección ni horarios: eso va en Contacto.
+ */
+export const faqs: Faq[] = [
+  {
+    question: "¿Qué servicios ofrecen?",
+    answer:
+      "Vendemos y colocamos vidrios y espejos, ventanas y puertas de aluminio, mamparas y cortinas plegables en PVC.",
+    // Confirmado: los cuatro servicios figuran en los datos del negocio.
+    confirmed: true,
+    link: { label: "Ver servicios", href: "#servicios" },
+  },
+  {
+    question: "¿Los trabajos son a medida?",
+    answer: "Sí. Cada trabajo se hace a la medida de su espacio y lo coordina directamente con Walter.",
+    // Confirmado: figura en el texto de "Quiénes somos".
+    confirmed: true,
+  },
+  {
+    question: "¿Cómo pido un presupuesto?",
+    answer:
+      "Por WhatsApp, por teléfono o con el formulario de esta página. Cuantos más datos nos dé, más rápido podremos responderle.",
+    // PROVISORIO: depende de que el número tenga WhatsApp (sin confirmar).
+    confirmed: false,
+    link: { label: "Ir a Contacto", href: "#contacto" },
+  },
+  {
+    question: "¿Qué datos necesito para cotizar?",
+    answer:
+      "Las medidas aproximadas (alto y ancho), el tipo de vidrio o material si lo sabe, y una foto del lugar o de lo que hay que reponer.",
+    // PROVISORIO: qué datos pide el negocio no está confirmado.
+    confirmed: false,
+  },
+  {
+    question: "¿Cuánto tardan en resolver un trabajo?",
+    answer: "Depende de cada trabajo. Consúltenos y le damos una fecha estimada.",
+    // Sin plazos concretos: no hay datos. Es una respuesta neutra.
+    confirmed: false,
+  },
+  {
+    question: "¿Dónde están y en qué horario atienden?",
+    answer:
+      "Los datos completos y el mapa están en Contacto. Para consultar horarios, escríbanos o llámenos.",
+    // PROVISORIO: el horario no está confirmado.
+    confirmed: false,
+    link: { label: "Ir a Contacto", href: "#contacto" },
+  },
+];
+
 /** Dirección completa para mostrar. */
 export const fullAddress = `${site.address}, ${site.neighborhood}, ${site.city}`;
 
@@ -270,6 +356,10 @@ export const copy = {
   galleryHeader: {
     title: "Nuestros trabajos",
     text: "Mire algunos de los trabajos realizados.",
+  },
+  faqHeader: {
+    title: "Preguntas frecuentes",
+    text: "Respuestas breves a lo que más nos consultan.",
   },
   metaTitle: "Vidriería Walter Barreto | Vidrios, espejos y aluminio",
   metaDescription:
