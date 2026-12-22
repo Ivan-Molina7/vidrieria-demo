@@ -7,9 +7,9 @@
   --glass-border: #cfe3e9;
   --text: #3b4a50;
   --muted: #5f6f76;
-  --action: #0f7b4f;
-  --action-hover: #0b6340;
-  --accent-light: #8fd19e;
+  --action: #1670ad; /* azul de acción (antes verde) */
+  --action-hover: #0f5a8c;
+  --accent-light: #9bd0ee; /* celeste claro (antes verde claro) */
   --white: #ffffff;
   /* Apoyos (mismos valores de antes, ahora como tokens) */
   --nav-text: #2f3f45; /* enlaces del menú en reposo */
